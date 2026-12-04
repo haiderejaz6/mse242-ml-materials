@@ -1,0 +1,13 @@
+format: jb-book
+root: intro
+parts:
+  - caption: Course
+    chapters:
+      - file: syllabus
+      - file: schedule
+      - file: readings
+  - caption: Lectures
+    chapters:
+      - file: lectures/week01/index
+        sections:
+          - file: lectures/week01/W01_Can_a_model_guess_band_gaps
