@@ -5,10 +5,10 @@ The plan for the semester. Topics may shift by a week as the term goes on; mater
 | Week | Lecture topic | In-class demo (materials data) | Material |
 |---|---|---|---|
 | 1 | Why ML in materials: discovery, property prediction, structure–property links, informatics | Guess-the-band-gap game: the class vs a trained model | [Slides and notebook](lectures/week01/index.md) |
-| 2 | Where materials data comes from: DFT, experiments, databases, and their known errors | Query the Materials Project live for oxides | |
-| 3 | Turning a material into numbers: composition features, vectors, matrices, distance | Featurize compositions with matminer; nearest neighbours of Si | |
-| 4 | Linear regression: univariate and multivariate, least squares, gradient descent | Formation energy vs electronegativity difference; parity plot | |
-| 5 | Polynomial regression, overfitting, cross-validation, ridge and lasso | Band-gap bowing curve; learning curves | |
+| 2 | Where materials data comes from: DFT, experiments, databases, and their known errors | Query the Materials Project live for oxides || [Slides and notebook](lectures/week02/index.md) |
+| 3 | Turning a material into numbers: composition features, vectors, matrices, distance | Featurize compositions with matminer; nearest neighbours of Si || [Slides and notebook](lectures/week03/index.md) |
+| 4 | Linear regression: univariate and multivariate, least squares, gradient descent | Formation energy vs electronegativity difference; parity plot || [Slides and notebook](lectures/week04/index.md) |
+| 5 | Polynomial regression, overfitting, cross-validation, ridge and lasso | Band-gap bowing curve; learning curves || [Slides and notebook](lectures/week05/index.md) |
 | 6 | Classification: logistic regression, confusion matrix, precision, recall, ROC | Metal vs insulator classifier | |
 | 7 | Decision trees and random forests; feature importance | Steel yield strength from composition | |
 | 8 | Comparing models fairly: baselines, hyperparameter search, benchmarks | Matbench experimental band gap leaderboard | |

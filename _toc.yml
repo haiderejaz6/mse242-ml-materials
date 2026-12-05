@@ -11,3 +11,15 @@ parts:
       - file: lectures/week01/index
         sections:
           - file: lectures/week01/W01_Can_a_model_guess_band_gaps
+      - file: lectures/week02/index
+        sections:
+          - file: lectures/week02/W02_Query_the_Materials_Project
+      - file: lectures/week03/index
+        sections:
+          - file: lectures/week03/W03_Featurize_and_find_neighbours
+      - file: lectures/week04/index
+        sections:
+          - file: lectures/week04/W04_Bulk_modulus_regression
+      - file: lectures/week05/index
+        sections:
+          - file: lectures/week05/W05_Bowing_and_cross_validation
