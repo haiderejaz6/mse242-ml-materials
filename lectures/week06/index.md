@@ -1,0 +1,40 @@
+# Week 6: Classification
+
+Predicting a category instead of a number: metal or insulator, stable or not. We meet logistic regression and learn to judge a classifier with the confusion matrix, precision, recall and ROC curves.
+
+## Lecture A (lecture 11): Logistic regression
+
+<a href="../../slides/L11_Logistic_regression.html" target="_blank" rel="noopener"><strong>Open the slides</strong></a> (opens in a new tab). Use the right arrow or space to advance, and `F` for full screen.
+
+The slides cover:
+
+1. A label is 0 or 1
+2. The sigmoid turns a score into a probability
+3. Two features: the boundary is a line
+4. Log loss: confident and wrong costs most
+
+Class worksheet: <a href="../../worksheets/L11_worksheet.pdf" target="_blank" rel="noopener">Sigmoids and boundaries</a> (PDF, done on paper in pairs at the end of the lecture).
+
+## Lecture B (lecture 12): Judging a classifier
+
+<a href="../../slides/L12_Judging_a_classifier.html" target="_blank" rel="noopener"><strong>Open the slides</strong></a> (opens in a new tab). Use the right arrow or space to advance, and `F` for full screen.
+
+The slides cover:
+
+1. The confusion matrix: four boxes
+2. Precision and recall ask different questions
+3. Moving the threshold trades one for the other
+4. The ROC curve: every threshold at once
+5. Why stability is hard to classify
+
+Class worksheet: <a href="../../worksheets/L12_worksheet.pdf" target="_blank" rel="noopener">Judging a stability screen</a> (PDF, done on paper in pairs at the end of the lecture).
+
+The slides are animated with [Manim](https://www.manim.community). Scene sources are in [`lectures/manim`](https://github.com/haiderejaz6/mse242-ml-materials/tree/main/lectures/manim).
+
+## Notebook
+
+The demo notebook for this week is posted when the week is taught.
+
+## Reading
+
+- Géron, the chapter on classification and the logistic regression section of the linear models chapter.

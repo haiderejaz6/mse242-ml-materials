@@ -23,3 +23,13 @@ parts:
       - file: lectures/week05/index
         sections:
           - file: lectures/week05/W05_Bowing_and_cross_validation
+      - file: lectures/week06/index
+      - file: lectures/week07/index
+      - file: lectures/week08/index
+      - file: lectures/week10/index
+      - file: lectures/week11/index
+      - file: lectures/week12/index
+      - file: lectures/week13/index
+      - file: lectures/week14/index
+      - file: lectures/week15/index
+      - file: lectures/week16/index
