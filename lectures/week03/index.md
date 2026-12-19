@@ -2,20 +2,34 @@
 
 A model only understands numbers, so a chemical formula has to become a row of features first. This week we build composition features by hand, see how many compounds form a feature matrix, and measure how similar two materials are. By the end of this week you should be able to compute a composition feature, explain why features must be standardised, and use nearest neighbours to find similar compounds.
 
-## Part 1: Concept slides
+## Lecture A (lecture 5): One formula, many numbers
 
-<a href="../../slides/W03_Features.html" target="_blank" rel="noopener"><strong>Open the slides</strong></a> (opens in a new tab). Use the right arrow or space to advance, and `F` for full screen.
+<a href="../../slides/L05_One_formula_many_numbers.html" target="_blank" rel="noopener"><strong>Open the slides</strong></a> (opens in a new tab). Use the right arrow or space to advance, and `F` for full screen.
 
 The slides cover:
 
-1. From a formula to a feature vector: Fe2O3 worked by hand
-2. Many materials make a matrix: features X and target y
-3. Distance as similarity, and the trap of features in different units
-4. Activity: who is the nearest neighbour?
+1. From a formula to a row of numbers
+2. Statistics over the elements: MgCl₂ worked example
+3. What composition cannot see: diamond vs graphite
 
-Scene source: [`w03_concepts.py`](https://github.com/haiderejaz6/mse242-ml-materials/blob/main/lectures/week03/w03_concepts.py).
+Class worksheet: <a href="../../worksheets/L05_worksheet.pdf" target="_blank" rel="noopener">Featurize by hand</a> (PDF, done on paper in pairs at the end of the lecture).
 
-## Part 2: Notebook
+## Lecture B (lecture 6): Vectors, distance and neighbours
+
+<a href="../../slides/L06_Vectors_distance_neighbours.html" target="_blank" rel="noopener"><strong>Open the slides</strong></a> (opens in a new tab). Use the right arrow or space to advance, and `F` for full screen.
+
+The slides cover:
+
+1. Compounds as a feature matrix
+2. Distance between compounds, and why to scale
+3. Nearest neighbours
+4. k nearest neighbours: average, or vote
+
+Class worksheet: <a href="../../worksheets/L06_worksheet.pdf" target="_blank" rel="noopener">Distances and neighbours</a> (PDF, done on paper in pairs at the end of the lecture).
+
+The slides are animated with [Manim](https://www.manim.community). Scene sources are in [`lectures/manim`](https://github.com/haiderejaz6/mse242-ml-materials/tree/main/lectures/manim).
+
+## Notebook
 
 [Featurize compositions, find neighbours](W03_Featurize_and_find_neighbours.ipynb). You turn 4,604 formulas into 132 Magpie features each, see which features track the band gap, and find the compounds most similar to TiO2. The result shows what composition features cannot see.
 

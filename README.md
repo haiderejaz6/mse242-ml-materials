@@ -9,16 +9,18 @@ Built with [Jupyter Book](https://jupyterbook.org) and published to GitHub Pages
 | Path | What it holds |
 |---|---|
 | `intro.md`, `syllabus.md`, `schedule.md`, `readings.md` | Course pages |
-| `lectures/weekNN/index.md` | Week page linking the slides and notebook |
+| `lectures/weekNN/index.md` | Week page: Lecture A and B (slides, worksheet), notebook, reading |
 | `lectures/weekNN/*.ipynb` | Lecture notebook (student copy, no speaker notes); opens in Colab from the site |
-| `lectures/weekNN/wNN_concepts.py` | Manim scene source for the concept slides |
+| `lectures/weekNN/wNN_concepts.py` | Week 1-5 Manim scenes (reused by lectures 1-10) |
+| `lectures/manim/` | Manim sources for all 30 lecture decks |
+| `_extra/worksheets/*.pdf` | Student class worksheets, one per lecture, served at `/worksheets/` |
 | `_extra/slides/*.html` | Rendered manim-slides decks, served at `/slides/` |
 | `_toc.yml`, `_config.yml` | Table of contents and book settings |
 
 ## Adding a week
 
-1. Add `lectures/weekNN/index.md`, the notebook and the scene source.
-2. Copy the rendered deck to `_extra/slides/`.
+1. Add `lectures/weekNN/index.md` and the notebook.
+2. Copy the rendered decks to `_extra/slides/` and the student worksheets to `_extra/worksheets/`.
 3. Add the week to `_toc.yml` and link it from `schedule.md`.
 
 ## Building locally
