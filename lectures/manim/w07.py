@@ -94,7 +94,7 @@ class L13_S3_Gini(Base):
                                    "Weighted by size: 0.6 x 0.28 = 0.17.",
                                    "Radius split: 0.6 x 0.44 + 0.4 x 0.38 = 0.42.",
                                    "Density split barely helps: 0.48. The tree picks the lowest, the "
-                                   "electronegativity split. Same numbers as the worksheet."][i])
+                                   "electronegativity split. The worksheet uses other numbers."][i])
         win = SurroundingRectangle_(groups[0])
         self.play(Create(win))
         self.next_slide()
