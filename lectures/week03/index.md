@@ -22,8 +22,9 @@ The slides cover:
 
 1. Compounds as a feature matrix
 2. Distance between compounds, and why to scale
-3. Nearest neighbours
-4. k nearest neighbours: average, or vote
+3. One standard deviation, by hand
+4. Nearest neighbours
+5. k nearest neighbours: average, or vote
 
 Class worksheet: <a href="../../worksheets/L06_worksheet.pdf" target="_blank" rel="noopener">Distances and neighbours</a> (PDF, done on paper in pairs at the end of the lecture).
 

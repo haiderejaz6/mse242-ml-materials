@@ -74,7 +74,7 @@ class L13_S3_Gini(Base):
         root = bar_node(5, 5, "Gini 0.50").move_to([0, 1.2, 0])
         self.play(FadeIn(root))
         self.next_slide(notes="10 compounds, 5 metals and 5 non-metals: as mixed as it gets.")
-        groups = []
+        groups, ginis = [], []
         for i, ((a, b), (c, d), ga, gb, w, name, x) in enumerate([
                 ((1, 5), (4, 0), "0.28", "0.00", "weighted 0.17", "EN range > 1.5 ?", -3.2),
                 ((2, 4), (3, 1), "0.44", "0.38", "weighted 0.42", "radius > 1.4 ?", 0.0),
@@ -83,9 +83,13 @@ class L13_S3_Gini(Base):
             l = bar_node(a, b, ga, 1.2).move_to([x - 0.75, -1.4, 0])
             r = bar_node(c, d, gb, 1.2).move_to([x + 0.75, -1.4, 0])
             wt = T(w, 24, BLUE if i == 0 else GREY, "BOLD").move_to([x, -2.9, 0])
-            self.play(FadeIn(q), FadeIn(l), FadeIn(r))
-            self.play(FadeIn(wt))
+            self.play(FadeIn(q), FadeIn(l[:4]), FadeIn(r[:4]))
             groups.append(VGroup(q, l[0], l[3], l[4], r[0], r[3], r[4], wt))
+            ginis.append(VGroup(l[4], r[4], wt))
+        self.ask("Which question separates metals from non-metals best?", -3.3,
+                 notes="Vote with one, two or three fingers, by eye, before any numbers.")
+        for i, g in enumerate(ginis):
+            self.play(FadeIn(g))
             self.next_slide(notes=["Yes branch: 5 N and 1 M, Gini 0.28. No branch: 4 metals, pure. "
                                    "Weighted by size: 0.6 x 0.28 = 0.17.",
                                    "Radius split: 0.6 x 0.44 + 0.4 x 0.38 = 0.42.",

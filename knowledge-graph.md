@@ -41,12 +41,12 @@ The course as a map: every topic, what it needs first, and what it unlocks later
 | 17. [Clustering](lectures/week10/index.md) | L1, L6 | L20 |
 | 18. [PCA and materials maps](lectures/week10/index.md) | L6 | none |
 | 19. [Images as arrays](lectures/week11/index.md) | L2, L10 | L20, L25 |
-| 20. [Segmenting microstructures](lectures/week11/index.md) | L10, L17, L19 | none |
+| 20. [Segmenting microstructures](lectures/week11/index.md) | L10, L17, L19 | L25 |
 | 21. [Neurons and layers](lectures/week12/index.md) | L8, L9, L11 | L22, L25, L26 |
 | 22. [Loss, backprop and PyTorch](lectures/week12/index.md) | L8, L14, L16, L21 | L23, L24, L26 |
 | 23. [Training dynamics](lectures/week13/index.md) | L8, L22 | L24 |
 | 24. [Regularising and retraining networks](lectures/week13/index.md) | L9, L10, L14, L15, L22, L23 | L25 |
-| 25. [Convolutional networks](lectures/week14/index.md) | L9, L12, L19, L21, L24 | none |
+| 25. [Convolutional networks](lectures/week14/index.md) | L9, L12, L19, L20, L21, L24 | none |
 | 26. [Graph networks for crystals](lectures/week14/index.md) | L5, L21, L22 | L27 |
 | 27. [From DFT to ML potentials](lectures/week15/index.md) | L1, L3, L26 | L28 |
 | 28. [Universal potentials in practice](lectures/week15/index.md) | L4, L12, L27 | L29, L30 |

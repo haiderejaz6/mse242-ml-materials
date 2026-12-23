@@ -22,11 +22,13 @@ Class worksheet: <a href="../../worksheets/L15_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. Learned vs chosen
-2. Grid search vs random search
-3. Train, validate, test: three jobs
+1. Learned or chosen?
+2. Let cross-validation choose: grid and random search
+3. Train, validate, test: why the winner's score is too good
 4. Benchmarks: same data, same splits, same metric
 5. Mini-project 1
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L16_worksheet.pdf" target="_blank" rel="noopener">Design a fair comparison</a> (PDF, done on paper in pairs at the end of the lecture).
 

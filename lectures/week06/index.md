@@ -21,11 +21,13 @@ Class worksheet: <a href="../../worksheets/L11_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. The confusion matrix: four boxes
-2. Precision and recall ask different questions
-3. Moving the threshold trades one for the other
-4. The ROC curve: every threshold at once
+1. When 96 percent is not good: the lazy model
+2. The confusion matrix, precision and recall
+3. Moving the threshold; the ROC curve
+4. Three classes
 5. Why stability is hard to classify
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L12_worksheet.pdf" target="_blank" rel="noopener">Judging a stability screen</a> (PDF, done on paper in pairs at the end of the lecture).
 

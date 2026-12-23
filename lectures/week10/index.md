@@ -23,9 +23,11 @@ Class worksheet: <a href="../../worksheets/L17_worksheet.pdf" target="_blank" re
 The slides cover:
 
 1. Rotate the axes to follow the spread
-2. How many components? The scree plot
+2. How much does a map keep? The scree plot
 3. Loadings give the axes a meaning
-4. A materials map, and its limits
+4. A map of 4,604 compounds, and its limits
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L18_worksheet.pdf" target="_blank" rel="noopener">Reading a materials map</a> (PDF, done on paper in pairs at the end of the lecture).
 

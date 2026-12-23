@@ -45,8 +45,9 @@ class L27_S3_Force(Base):
         E = lambda r: 0.9 * ((r0 / r) ** 12 - 2 * (r0 / r) ** 6)
         c = curve(ax, lambda r: min(E(r), 1.5), 0.96, 3.2, BLUE, 120)
         self.play(Create(ax), FadeIn(deco), Create(c))
-        self.next_slide(notes="Pair energy of two atoms: repulsive when squeezed, weakly attractive when pulled apart, "
-                              "minimum at the bond length.")
+        self.ask("Atoms at\n1.05 Å, then\nat 1.6 Å:\nwhich way does\neach pair move?", 0.2, 3.7, 3.0,
+                 notes="Pair energy of two atoms: repulsive when squeezed, weakly attractive when pulled apart, minimum at the bond "
+                       "length. Think of a ball rolling on the curve.")
         info = VGroup()
         for r, col, lab in [(1.05, RED, "squeezed:\npushed apart"), (1.6, GREEN, "stretched:\npulled together")]:
             d = Dot(ax.c2p(r, E(r)), radius=0.1, color=col)
@@ -65,6 +66,28 @@ class L27_S3_Force(Base):
         self.play(Write(eq))
         self.next_slide(notes="Forces from the gradient of one energy model are automatically consistent: energy is "
                               "conserved in MD.")
+
+
+class L27_S3b_MDStep(Base):
+    def construct(self):
+        hd = header("What one molecular dynamics step does")
+        self.play(FadeIn(hd))
+        boxes, _ = flow(["positions", "forces\nF = -dE/dx", "acceleration\na = F / m", "move each atom\nfor 1 fs"], 2.25, 1.2, 22, 0.3)
+        boxes.move_to([0, 1.3, 0])
+        arrows = VGroup(*[Arrow(boxes[i].get_right(), boxes[i + 1].get_left(), buff=0.03, color=GREY, stroke_width=4,
+                                max_tip_length_to_length_ratio=0.4) for i in range(3)])
+        back = Arrow(boxes[3].get_bottom(), boxes[0].get_bottom(), buff=0.1, color=ORANGE, stroke_width=4, path_arc=-0.7,
+                     max_tip_length_to_length_ratio=0.05)
+        self.play(LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.3), *[GrowArrow(a) for a in arrows])
+        self.play(Create(back))
+        self.ask("1 fs per step. How many force calculations\nfor one nanosecond?", -2.6, notes="1 ns = 1,000,000 fs.")
+        res = lines(["1 ns = 1,000,000 steps, so 1,000,000 force calculations", "DFT at 1 minute each: about 2 years",
+                     "ML potential at 10 ms each: about 3 hours"], 26)
+        res[1].set_color(RED); res[2].set_color(GREEN)
+        res.move_to([0, -2.2, 0])
+        self.play(LaggedStart(*[FadeIn(r) for r in res], lag_ratio=0.4))
+        self.next_slide(notes="Newton's second law, over and over. The times per calculation are round numbers for illustration; they depend on "
+                              "the number of atoms and the computer. This is why the force is the number that must be fast.")
 
 
 class L27_S4_Local(Base):
@@ -262,6 +285,8 @@ class L28_S6_Discovery(Base):
                        fill_color=RED, fill_opacity=0.18, stroke_width=0)
         zero = DashedLine(ax.c2p(0, 0), ax.c2p(0, 1), color=INK, stroke_width=3)
         self.play(Create(ax), FadeIn(deco), Create(bell), Create(zero))
+        self.ask("Left of zero is stable. The model is off by 30 meV/atom.\nWhich materials could get the wrong label?", -2.95,
+                 notes="The ones close to the dashed line, and that is where most of them are.")
         self.play(FadeIn(band))
         lab = T("± 30 meV/atom model error", 22, RED).next_to(ax.c2p(0, 1), UP, buff=0.1)
         self.play(FadeIn(lab))

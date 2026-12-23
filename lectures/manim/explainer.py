@@ -55,6 +55,41 @@ def tag(s, color=ORANGE):
     return Text(s, font=MONO, font_size=18, color=color, weight="BOLD")
 
 
+def hbars(rows, unit=4.6, h=0.5, size=24, hidden=()):
+    """Horizontal bars from (label, value, colour, text). Bars listed in hidden show a question mark."""
+    g = VGroup()
+    for i, (name, v, col, txt) in enumerate(rows):
+        bar = Rectangle(width=max(v * unit, 0.03), height=h, fill_color=col, fill_opacity=1, stroke_width=0)
+        bar.move_to([0, -i * (h + 0.22), 0], aligned_edge=LEFT)
+        val = T(txt, size, col, "BOLD").next_to(bar, RIGHT, buff=0.2)
+        q = T("?", size + 6, GREY, "BOLD").move_to([0.2, bar.get_y(), 0])
+        lab = T(name, size).next_to([0, bar.get_y(), 0], LEFT, buff=0.25)
+        if i in hidden:
+            bar.set_opacity(0)
+            val.set_opacity(0)
+        else:
+            q.set_opacity(0)
+        g.add(VGroup(lab, bar, val, q))
+    return g
+
+
+def reveal(row):
+    return [row[1].animate.set_opacity(1), row[2].animate.set_opacity(1), row[3].animate.set_opacity(0)]
+
+
+def plot(xr, yr, xl, yl, xnum=None, ynum=None, w=8.0, h=1.9, size=18):
+    """A wide, low axes group for use above code. Use .ax.c2p(x, y) to place marks, also after scaling."""
+    ax, deco = axes(xr, yr, xl, yl, w, h, xnum=xnum, ynum=ynum, size=size)
+    g = VGroup(ax, deco)
+    g.ax = ax
+    return g
+
+
+def polyline(ax, xs, ys, color=BLUE, sw=5):
+    pts = [ax.c2p(x, v) for x, v in zip(xs, ys)]
+    return VGroup(*[Line(a, b, color=color, stroke_width=sw) for a, b in zip(pts, pts[1:])])
+
+
 class Explainer(Base):
     """Base for a whole-lecture explainer scene. Subclasses write construct()."""
 
@@ -74,6 +109,18 @@ class Explainer(Base):
         if title is not None:
             self.hd = header(title)
             self.play(FadeIn(self.hd), run_time=0.3)
+
+    def embed(self, scene):
+        """Play an ordinary scene from the wNN.py files inside this deck."""
+        self.start_slide()
+        self.clear_all()
+        self.hd = None
+        scene.construct(self)
+
+    def closing(self, points, worksheet, nxt):
+        self.start_slide()
+        self.clear_all()
+        self.wrap(points, worksheet, nxt)
 
     def fit_check(self, mob, what):
         if mob.get_bottom()[1] < BOTTOM - 0.3 or mob.get_right()[0] > FW / 2 - 0.2 or mob.get_left()[0] < -FW / 2 + 0.2:
@@ -111,7 +158,11 @@ class Explainer(Base):
 
     def chunk(self, src, *, kind="demo", prompt="", visual=None, after=None, notes="", answer_notes="",
               title=None, gap=0.35):
-        """Picture and code appear, click, then the real output and after(visual) animations."""
+        """Picture and code appear, click, then the real output and after(visual) animations.
+
+        If the code leaves no room for a readable picture, the code comes first on its own and
+        the click swaps it for the picture and the output.
+        """
         src = textwrap.dedent(src).strip("\n")
         lines_, err = run_cell(src, self.ns)
         self.fresh(notes, title)
@@ -139,7 +190,11 @@ class Explainer(Base):
         if vis is not None:
             if vis.width > BODY_W:
                 vis.scale_to_fit_width(BODY_W)
-            code_.scale(min(1, max(0.8, (spare - gap - vis.height) / code_.height)))
+            swap = (spare - gap - 0.88 * code_.height) / vis.height < 0.72
+        else:
+            swap = False
+        if vis is not None and not swap:
+            code_.scale(min(1, max(0.88, (spare - gap - vis.height) / code_.height)))
             vis.scale(min(1, (spare - gap - code_.height) / vis.height))
             vis.move_to([0, y, 0], aligned_edge=UP)
             intro.append(vis)
@@ -148,16 +203,23 @@ class Explainer(Base):
         box = RoundedRectangle(width=BODY_W, height=rows.height + 0.4, corner_radius=0.12, fill_color="#FFFFFF",
                                fill_opacity=1, stroke_color=RED if err else GREEN, stroke_width=3)
         box.move_to([0, code_.get_bottom()[1] - 0.45, 0], aligned_edge=UP)
+        if swap:
+            vis.scale(min(1.15, BODY_W / vis.width, (spare - 0.1) / vis.height))
+            vis.move_to([0, y - 0.05, 0], aligned_edge=UP)
+            box.move_to([0, vis.get_bottom()[1] - 0.5, 0], aligned_edge=UP)
         self.out_box = box  # after() can place a remark inside the output panel
         rows.move_to(box.get_left() + RIGHT * 0.3, aligned_edge=LEFT)
         lab = tag("Error" if err else "Out", RED if err else GREEN).next_to(box, UP, buff=0.07).align_to(box, LEFT)
-        for m, w in ((code_, "code"), (box, "output")):
+        for m, w in ((code_, "code"), (box, "output"), *([(vis, "picture")] if vis is not None else [])):
             self.fit_check(m, f"{w} of {src.splitlines()[0][:40]!r}")
         self.play(*[FadeIn(m) for m in intro], FadeIn(code_), run_time=0.5)
-        hint = T("Predict the output, then click" if kind != "demo" else "Click to run", 22, GREY).move_to(box)
+        hint = T("Predict the output, then click" if kind != "demo" else "Click to run", 22, GREY)
+        hint.move_to([0, max(code_.get_bottom()[1] - 0.6, BOTTOM + 0.1), 0] if swap else box)
         self.play(FadeIn(hint), run_time=0.2)
         self.start_slide(answer_notes or notes)
         self.play(FadeOut(hint), Indicate(code_, color=GREEN, scale_factor=1.02), run_time=0.35)
+        if swap:
+            self.play(FadeOut(code_), FadeIn(vis), run_time=0.5)
         self.play(Create(box), FadeIn(lab), FadeIn(rows), run_time=0.6)
         if after is not None:
             anims = after(vis)

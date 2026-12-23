@@ -91,7 +91,7 @@ class L16_S5_Bench(Base):
         VGroup(boxes, arrows).next_to(hd, DOWN, buff=0.7)
         self.play(LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.3), FadeIn(arrows))
         info = bullets(["Matbench: 13 materials tasks, from 312 steels to 132,000 DFT entries",
-                        "matbench_expt_gap: 4,604 measured band gaps (our week 1 data)",
+                        "matbench_expt_gap: 4,604 band gaps (our week 1 data)",
                         "Your score on a different split is not comparable",
                         "Report: dataset and version, split, baseline, metric with spread, search space"], 24)
         info.next_to(VGroup(boxes, arrows), DOWN, buff=0.7)

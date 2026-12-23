@@ -10,9 +10,10 @@ The slides cover:
 
 1. The gap ML potentials fill
 2. Force = minus the slope of the energy
-3. Energy = sum of atom energies
-4. Training data: energies AND forces
-5. A property from the potential: bulk modulus
+3. What one molecular dynamics step does
+4. Energy = sum of atom energies
+5. Training data: energies AND forces
+6. A property from the potential: bulk modulus
 
 Class worksheet: <a href="../../worksheets/L27_worksheet.pdf" target="_blank" rel="noopener">Energy, forces and cost</a> (PDF, done on paper in pairs at the end of the lecture).
 

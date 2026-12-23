@@ -63,6 +63,8 @@ class L25_S3_Conv(Base):
         self.play(FadeIn(G), FadeIn(lt), FadeIn(F), FadeIn(lf))
         self.next_slide(notes="Dark on the left, bright on the right: a vertical edge. The worksheet does a horizontal "
                               "edge, so this does not give the answer away.")
+        self.ask("Put the filter on the top-left 3 × 3 block:\nmultiply pair by pair and add. What do you get?", -3.1,
+                 notes="One minute. Then slide the filter with them.")
         out = np.zeros((3, 3))
         for i in range(3):
             for j in range(3):
@@ -108,19 +110,51 @@ class L25_S4_Stack(Base):
         arrows = VGroup(*[Arrow(boxes[i].get_right(), boxes[i + 1].get_left(), buff=0.03, color=GREY,
                                 stroke_width=3, max_tip_length_to_length_ratio=0.4) for i in range(5)])
         self.play(LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.2), *[GrowArrow(a) for a in arrows])
-        self.next_slide(notes="Conv layers find patterns, ReLU adds the kink, pooling keeps the strongest response "
-                              "in each 2 x 2 block and halves the size.")
+        self.ask("Start with 64 × 64 pixels, no padding.\nWhat size reaches the dense layer?", -2.0,
+                 notes="Conv layers find patterns, ReLU adds the kink, pooling keeps the strongest response in each 2 x 2 block and "
+                       "halves the size. Let them work along the row.")
         sizes = ["64", "62", "31", "29", "14", "6"]
         st = VGroup(*[T(s if k < 5 else "6", 22, BLUE, "BOLD").next_to(boxes[k], DOWN, buff=0.25)
                       for k, s in enumerate(sizes)])
         self.play(LaggedStart(*[FadeIn(x) for x in st], lag_ratio=0.2))
         note = lines(["Images shrink, channels grow: 64×64×1 → 14×14×32.",
                       "Early filters: edges and spots. Later: textures, shapes.",
-                      "Pooling: 2×2 max, so a small shift barely matters."], 24)
+                      "Pooling: 2×2 max, so a small shift barely matters.",
+                      "Softmax at the end: six scores → six probabilities, sum 1."], 24)
         note.move_to([0, -2.2, 0]); keep_in(note)
         self.play(FadeIn(note))
         self.next_slide(notes="(64 - 3) + 1 = 62; pool to 31; (31 - 3) + 1 = 29; pool to 14 (floor). "
                               "The dense layer at the end is an ordinary MLP on the learned features.")
+
+
+class L25_S4b_UNet(Base):
+    def construct(self):
+        hd = header("A label for every pixel: U-Net")
+        self.play(FadeIn(hd))
+        img, lab = micro(64, 7)
+        a = im(img, 1.9).move_to([-4.1, 1.0, 0])
+        b = im(np.where(lab == lab.max(), 235, 40).astype(np.uint8), 1.9).move_to([4.1, 1.0, 0])
+        self.play(FadeIn(a), FadeIn(T("micrograph", 20, GREY).next_to(a, DOWN, buff=0.12)))
+        self.ask("The last network gives one label per image. A phase fraction\nneeds one label per pixel. What must change?", -2.3,
+                 notes="Pooling threw the positions away. We need a way back up to full size.")
+        down = [(-2.4, 2.0), (-1.5, 1.3), (-0.75, 0.7)]
+        blocks = VGroup(*[Rectangle(width=0.45, height=h, fill_color=BLUE, fill_opacity=0.7, stroke_width=0).move_to([x, 1.0, 0]) for x, h in down],
+                        Rectangle(width=0.45, height=0.4, fill_color=GREY, fill_opacity=0.8, stroke_width=0).move_to([0, 1.0, 0]),
+                        *[Rectangle(width=0.45, height=h, fill_color=GREEN, fill_opacity=0.7, stroke_width=0).move_to([-x, 1.0, 0]) for x, h in down[::-1]])
+        self.play(LaggedStart(*[FadeIn(k) for k in blocks], lag_ratio=0.15))
+        skips = VGroup(*[Arrow(blocks[i].get_top(), blocks[6 - i].get_top(), path_arc=-0.9, color=ORANGE, stroke_width=4, buff=0.05,
+                               max_tip_length_to_length_ratio=0.08) for i in (0, 1)])
+        self.play(Create(skips))
+        self.play(FadeIn(b), FadeIn(T("phase map", 20, GREY).next_to(b, DOWN, buff=0.12)))
+        txt = lines(["blue: shrink, find WHAT is there", "green: grow back to full size, say WHERE", "orange: copy the fine detail across",
+                     "needs hand-labelled images, but only tens of them"], 26)
+        for t, c in zip(txt, (BLUE, GREEN, ORANGE, INK)):
+            t.set_color(c)
+        txt.move_to([0, -2.2, 0])
+        self.play(FadeIn(txt))
+        self.next_slide(notes="This is the supervised segmentation promised in lecture 20. It handles texture and uneven light, where "
+                              "clustering on brightness fails. U-Net: Ronneberger et al. 2015, first trained on about 30 microscope "
+                              "images with heavy augmentation. The picture shows the target phase map, not a trained result.")
 
 
 class L25_S5_Transfer(Base):
@@ -203,7 +237,10 @@ class L26_S2_Same(Base):
                     ["density (g/cm³)", "4.25", "3.89"]], [3.0, 3.2, 3.2], 0.65, 22,
                    fills={(2, 1): "#F8D7D7", (2, 2): "#F8D7D7"})
         under(tb, hd, 0.6); keep_in(tb)
-        for r in tb:
+        for i, r in enumerate(tb):
+            if i == 2:
+                self.ask("Same formula. What will a week 3 model predict\nfor their two band gaps?", -2.4,
+                         notes="The same number for both, because the inputs are the same.")
             self.play(FadeIn(r), run_time=0.4)
         self.next_slide(notes="Composition models from week 3 give both polymorphs the same prediction. They cannot "
                               "be right for both.")
@@ -264,6 +301,7 @@ class L26_S4_Message(Base):
         calc = lines(["1. collect: mean(3, 5, 4) = 4", "2. transform: × learned weight", "    (say 0.5) → 2",
                       "3. update: 1 + 2 = 3"], 24)
         calc.move_to([2.6, 0.2, 0]); keep_in(calc)
+        self.ask("New value = own value\n+ 0.5 × mean of the neighbours.\nWhat is it?", 0.2, 2.6, 4.8, notes="Half a minute.")
         self.play(FadeIn(calc[0]))
         self.play(FadeIn(calc[1:3]))
         new = neuron("3", GREEN, 0.45, 26).move_to(c)

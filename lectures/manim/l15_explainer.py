@@ -15,41 +15,17 @@ from explainer import Explainer
 warnings.filterwarnings("ignore")
 
 
-def hbars(rows, unit=4.6, h=0.5, size=24, hidden=()):
-    """Horizontal bars from (label, value, colour, text). Bars listed in hidden show a question mark."""
-    g = VGroup()
-    for i, (name, v, col, txt) in enumerate(rows):
-        bar = Rectangle(width=max(v * unit, 0.03), height=h, fill_color=col, fill_opacity=1, stroke_width=0)
-        bar.move_to([0, -i * (h + 0.22), 0], aligned_edge=LEFT)
-        val = T(txt, size, col, "BOLD").next_to(bar, RIGHT, buff=0.2)
-        q = T("?", size + 6, GREY, "BOLD").move_to([0.2, bar.get_y(), 0])
-        lab = T(name, size).next_to([0, bar.get_y(), 0], LEFT, buff=0.25)
-        if i in hidden:
-            bar.set_opacity(0)
-            val.set_opacity(0)
-        else:
-            q.set_opacity(0)
-        g.add(VGroup(lab, bar, val, q))
-    return g
-
-
-def reveal(row):
-    return [row[1].animate.set_opacity(1), row[2].animate.set_opacity(1), row[3].animate.set_opacity(0)]
-
-
 class L15_Leakage(Explainer):
     def construct(self):
         self.ns["np"] = np
         self.ns["X"], self.ns["y"], self.anion = load()
         self.title("Fair Comparisons", "and Data Leakage", 15, 8,
                    "A model that looks too good usually is. Today every number on screen is real: it comes from "
-                   "our 4,604 measured band gaps. Three parts: a fair yardstick, then two kinds of leak.")
+                   "our table of 4,604 band gaps. Three parts: a fair yardstick, then two kinds of leak.")
         self.baselines()
         self.preprocessing()
         self.relatives()
-        self.start_slide()
-        self.clear_all()
-        self.wrap(["Report a baseline next to every score",
+        self.closing(["Report a baseline next to every score",
                    "Split first; every step that learns goes inside the Pipeline",
                    "New chemistry? Hold out a whole family, not random rows"],
                   "find the leak in four workflows", "tuning hyperparameters and public benchmarks")
@@ -74,7 +50,7 @@ class L15_Leakage(Explainer):
             X_tr, X_te, y_tr, y_te = train_test_split(
                 X, y, test_size=0.2, random_state=0)
             print(X.shape, len(X_tr), len(X_te))
-        ''', visual=split_bar, notes="Same data as weeks 1, 3 and 5: 4,604 measured gaps, 132 Magpie features. The orange "
+        ''', visual=split_bar, notes="Same data as weeks 1, 3 and 5: 4,604 listed gaps, 132 Magpie features. Non-zero gaps are measured; the 0 eV entries were taken from DFT and a few are wrong. The orange "
                                      "part is locked away until the final score.")
 
         def gap_rows(ns):
@@ -103,7 +79,7 @@ class L15_Leakage(Explainer):
             print(round(e_one, 2))
         ''', visual=bars((1, 2)), after=lambda v: reveal(v[1][1]),
             notes="Next: one physically sensible feature. A large electronegativity range means ionic bonding.",
-            answer_notes="1.09 eV: only slightly better than the mean. Over half the compounds are metals with a gap "
+            answer_notes="1.09 eV: only slightly better than the mean. Over half the compounds are listed as metals with a gap "
                          "of exactly zero, and a straight line handles that badly.")
         self.chunk('''
             from sklearn.ensemble import RandomForestRegressor

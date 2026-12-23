@@ -146,6 +146,7 @@ L25.3 | CNN layers and pooling | Conv, ReLU, pool, repeat, then a dense layer. |
 L25.4 | Transfer learning | Start from a trained network, replace the last layer and fine-tune. | L25.3, L24.5 | Q3
 L25.5 | Augmentation | Flips, rotations and brightness changes as extra training data. | L25.3, L9.4 |
 L25.6 | Judging a defect classifier | A confusion matrix with six classes. | L25.4, L12.1 | Q4
+L25.7 | A label for every pixel: U-Net | Shrink to find what, grow back to say where, copy fine detail across. | L25.3, L20.3 |
 @26 | Graph networks for crystals | u5 | Week 14
 L26.1 | Why structure matters | Rutile and anatase need a model that sees atom positions. | L5.3 | Q3
 L26.2 | A crystal as a graph | Atoms are nodes, neighbours within a cutoff are edges, with repeating boundaries. | L26.1, B.5 | Q1
@@ -158,6 +159,7 @@ L27.2 | Force is minus the slope | F = -dE/dx on the energy surface. | B.4 | Q2
 L27.3 | Energy as a sum of atom energies | Each atom sees only its neighbours within a cutoff. | L27.1, L26.3 | Q3
 L27.4 | Training on energies and forces | DFT snapshots, distorted ones included; the DFT error is inherited. | L27.2, L27.3, L3.2 | Q4
 L27.5 | Bulk modulus from an E-V curve | Curvature at the minimum gives stiffness. | L27.4, B.4 | Q1
+L27.6 | One molecular dynamics step | Forces give accelerations; move every atom for about 1 fs; repeat. | L27.2 |
 @28 | Universal potentials in practice | u6 | Week 15
 L28.1 | Universal potentials | One model for most of the periodic table: MACE-MP, CHGNet. | L27.4, L4.1 | Q1
 L28.2 | Relaxing a crystal | Compute forces, move atoms downhill, repeat until forces are small. | L28.1, L27.2 | Q2

@@ -66,7 +66,8 @@ class L29_S3_Uncertain(Base):
         self.play(Create(ax), FadeIn(deco))
         dots = VGroup(*[Dot(ax.c2p(k, v), radius=0.11, color=INK) for k, v in meas.items()])
         self.play(FadeIn(dots))
-        self.next_slide(notes="Three alloys measured. Same story as the worksheet: ten compositions, x = 0 to 9.")
+        self.ask("Where would\nyou trust a\nprediction least?", 0.6, 3.6, 2.8,
+                 notes="Three alloys measured. Same story as the worksheet: ten compositions, x = 0 to 9.")
         self.play(Create(ml), FadeIn(band))
         txt = lines(["line: predicted mean", "band: ± 1 std", "", "narrow near data,", "wide far away"], 22)
         txt[0].set_color(BLUE)
@@ -156,6 +157,8 @@ class L29_S7_Generate(Base):
         self.play(LaggedStart(*[FadeIn(b) for b in boxes], lag_ratio=0.2), *[GrowArrow(a) for a in arrows])
         self.next_slide(notes="Diffusion models, the same family as image generators, can produce crystal structures "
                               "conditioned on a property. Example: MatterGen (Microsoft, Nature 2025).")
+        self.ask("Of 1,000 generated structures, how many will be new,\nstable and possible to make?", -2.1,
+                 notes="Take a few guesses. It depends on the model and the filter, but it is a small part.")
         b = bullets(["Most generated structures are unstable or not new", "Week 15 tools filter them cheaply",
                      "Making them is still the hard part"], 24)
         b.move_to([0, -2.1, 0]); keep_in(b)

@@ -10,8 +10,9 @@ The slides cover:
 
 1. More flexible is not always better
 2. The U-curve: underfitting and overfitting
-3. Physics gives the curve a shape: band-gap bowing
-4. Learning curves: would more data help?
+3. High bias, high variance, and what validation data is for
+4. Physics gives the curve a shape: band-gap bowing
+5. Learning curves: would more data help?
 
 Class worksheet: <a href="../../worksheets/L09_worksheet.pdf" target="_blank" rel="noopener">Which model is honest?</a> (PDF, done on paper in pairs at the end of the lecture).
 
@@ -21,10 +22,11 @@ Class worksheet: <a href="../../worksheets/L09_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. k-fold cross-validation
-2. Regularisation: ridge and lasso
-3. Activity: which model would you use?
-4. Report the spread, not just the mean
+1. One split is a noisy judge: k-fold cross-validation
+2. A price on large weights: ridge and lasso
+3. Choosing alpha, and reporting the spread
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L10_worksheet.pdf" target="_blank" rel="noopener">Cross-validation and alpha</a> (PDF, done on paper in pairs at the end of the lecture).
 

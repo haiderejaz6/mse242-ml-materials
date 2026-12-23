@@ -22,11 +22,12 @@ Class worksheet: <a href="../../worksheets/L23_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. Dropout: switch neurons off at random
-2. Weight decay = ridge for networks
-3. Scale the inputs first
-4. When is a network worth it?
-5. Seeds and retraining
+1. 400 rows, 17,153 weights: early stopping, dropout and weight decay
+2. Scale the inputs first
+3. When is a network worth it?
+4. Seeds and retraining
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L24_worksheet.pdf" target="_blank" rel="noopener">Pick the fix</a> (PDF, done on paper in pairs at the end of the lecture).
 

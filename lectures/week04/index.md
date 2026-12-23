@@ -23,7 +23,8 @@ The slides cover:
 1. Gradient descent: walk downhill
 2. The learning rate: step size
 3. Many features, one weight each
-4. The parity plot
+4. One row times the weights, by hand
+5. The parity plot
 
 Class worksheet: <a href="../../worksheets/L08_worksheet.pdf" target="_blank" rel="noopener">Gradient descent by hand</a> (PDF, done on paper in pairs at the end of the lecture).
 

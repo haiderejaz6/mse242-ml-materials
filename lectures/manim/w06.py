@@ -12,7 +12,7 @@ class L11_S1_Title(Base):
     def construct(self):
         self.title("Metal or Not?", "Logistic Regression", 11, 6,
                    "From numbers to labels. Today the model answers a yes/no question: "
-                   "is this compound a metal? Recall from week 1: 53% of the band-gap dataset are metals.")
+                   "is this compound a metal? Recall from week 1: 53% of the band-gap dataset are listed as metals.")
 
 
 EN = [0.0, 0.1, 0.2, 0.35, 0.5, 0.6, 0.8, 1.1, 1.3, 1.45, 1.6, 1.75, 1.9, 2.0, 2.2, 2.4, 2.6, 2.9]
@@ -66,6 +66,8 @@ class L11_S3_Sigmoid(Base):
         self.play(Create(ax), FadeIn(deco), Create(curve), Create(half))
         self.next_slide(notes="z is the old linear model. The sigmoid maps any z to a probability. "
                               "z = 0 gives exactly 0.5, the decision threshold.")
+        self.ask("z = 4x - 6, x = EN range:\nCu 0.0, GaAs 0.37, NaCl 2.23.\nWhich one comes out wrong?", 1.9, 2.75, 4.7,
+                 notes="Cu is a metal; GaAs and NaCl are not. Work out the sign of z for each: negative means metal.")
         ex = [("Cu", 0.0), ("GaAs", 0.37), ("NaCl", 2.23)]
         marks = VGroup()
         for name, x in ex:
@@ -124,10 +126,12 @@ class L11_S5_LogLoss(Base):
                         xnum=[0, 0.5, 1], ynum=[0, 1, 2, 3, 4, 5])
         VGroup(ax, deco).move_to([0, -1.2, 0])
         curve = ax.plot(lambda p: -np.log(1 - p), x_range=[0, 0.993, 0.002], color=BLUE, stroke_width=6)
+        self.ask("Model A says p = 0.55. Model B says p = 0.99. Both are wrong.\nHow many times more should B pay?", -1.2,
+                 notes="Take numbers: twice, five times, a hundred times?")
         self.play(Create(ax), FadeIn(deco), Create(curve))
-        for p, col, txt in [(0.55, ORANGE, "unsure: p = 0.55, cost 0.80"), (0.99, RED, "confident: p = 0.99, cost 4.6")]:
+        for p, col, txt in [(0.55, ORANGE, "p = 0.55: cost 0.80"), (0.99, RED, "p = 0.99: cost 4.6")]:
             d = Dot(ax.c2p(p, -np.log(1 - p)), radius=0.12, color=col)
-            lab = T(txt, 24, col).next_to(d, LEFT, buff=0.3)
+            lab = T(txt, 24, col).next_to(d, LEFT if p > 0.9 else RIGHT, buff=0.3)
             self.play(FadeIn(d, scale=2), FadeIn(lab))
             self.next_slide(notes="Training minimises the average of this cost. Being unsure and wrong costs "
                                   "a little; being sure and wrong costs almost six times more. This pushes the "

@@ -1,4 +1,4 @@
-"""The course's measured band gaps (matbench_expt_gap, 4,604 compounds) as a feature table.
+"""The course's band gaps (matbench_expt_gap, 4,604 compounds) as a feature table. Non-zero gaps are measured; most 0 eV entries come from DFT.
 
 Same recipe as the week 3 notebook: 132 Magpie features per formula. Set GAP_CSV to a local
 two-column CSV (formula, gap) if matminer cannot download the dataset. The table is cached
@@ -13,7 +13,7 @@ CACHE = pathlib.Path(__file__).resolve().parent / "_cache" / "expt_gap_magpie.pk
 
 
 def load():
-    """Returns (X, y, anion): features, measured gap in eV, most electronegative element."""
+    """Returns (X, y, anion): features, listed gap in eV, most electronegative element."""
     if not CACHE.exists():
         from matminer.featurizers.composition import ElementProperty
         from pymatgen.core import Composition
