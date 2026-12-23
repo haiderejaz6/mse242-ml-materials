@@ -7,6 +7,7 @@ parts:
       - file: schedule
       - file: knowledge-graph
       - file: readings
+      - file: projects
   - caption: Lectures
     chapters:
       - file: lectures/week01/index
