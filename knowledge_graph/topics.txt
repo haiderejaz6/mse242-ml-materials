@@ -1,0 +1,176 @@
+# One topic per line: id | label | summary | needs (topic ids) | class-worksheet questions
+# Lines starting with @ open a lecture: @number | title | unit | week
+@B | Assumed background | bg | Before the course
+B.1 | Python, pandas and plotting | Basic Python, tables and simple plots, from CS-117. | |
+B.2 | Averages, percentages and square roots | Everyday arithmetic on a list of numbers. | |
+B.3 | Straight lines and slope | y = mx + c, and reading a slope with its units. | |
+B.4 | Derivatives and the chain rule | Slope of a curve, curvature, and the derivative of a function of a function. | B.3 |
+B.5 | Crystal structures and polymorphs | Atoms on a repeating lattice; one formula can have several structures. | |
+B.6 | Electronegativity and bonding | Ionic, covalent and metallic bonding from the periodic table. | |
+B.7 | Characterisation basics | What optical microscopy, SEM, EBSD and XRD measure. | B.5 |
+@1 | Why ML in materials | u1 | Week 1
+L1.1 | Size of the materials search space | How many compounds are possible, and why nobody can test them all. | B.2 |
+L1.2 | Cost ladder: experiment, DFT, model | Time to get one property value by each route, and the screening funnel. | L1.1, B.2 | Q2
+L1.3 | Learning a function from examples | A model maps inputs to outputs; the data sets the rule. | B.3 | Q3
+L1.4 | Kinds of ML task | Regression, classification, unsupervised learning, and forward or inverse problems. | L1.3 | Q1
+@2 | The ML workflow end to end | u1 | Week 1
+L2.1 | The workflow: data to decision | Collect data, build features, train, evaluate, use. | L1.3 | Q2
+L2.2 | Training and test sets | Hold some data back and judge the model only on what it has not seen. | L2.1 | Q3
+L2.3 | Baselines | Compare every model with the laziest sensible guess. | L2.2, B.2 | Q4
+L2.4 | Where models fail | Errors come in patterns, such as the transition-metal oxides. | L2.2, B.6 | Q1
+@3 | Experiment, DFT and their errors | u1 | Week 2
+L3.1 | Experiment and DFT as data sources | Experiment is accurate but scarce; DFT is plentiful with systematic error. | L1.2 |
+L3.2 | PBE band-gap error | PBE gaps come out too small, by an amount that varies with chemistry. | L3.1 | Q3
+L3.3 | Formation energy | Energy of a compound relative to its elements, per atom. | L3.1, B.2 | Q1
+L3.4 | Convex hull and stability | A compound is stable if no mixture of other phases lies lower in energy. | L3.3 | Q2
+@4 | Databases and dirty data | u1 | Week 2
+L4.1 | Open materials databases | Materials Project, OQMD, AFLOW and JARVIS, and what each is good for. | L3.1, B.1 | Q2
+L4.2 | Kinds of dirty data | Duplicates, polymorph mix-ups, mixed units, missing, impossible and extreme values. | L4.1, L3.2, B.5 | Q1
+L4.3 | Cleaning decisions | Fix, flag or keep each problem, and write the decision down. | L4.2 | Q3
+@5 | One formula, many numbers | u1 | Week 3
+L5.1 | Formula to atomic fractions | Turn Fe2O3 into Fe 0.4 and O 0.6. | L2.1, B.2 | Q1, Q2
+L5.2 | Composition features | Weighted mean, range and deviation of element properties: the 132 Magpie features. | L5.1, B.6 | Q1, Q2, Q3
+L5.3 | What composition cannot see | Polymorphs share a formula, so they get identical features. | L5.2, B.5 | Q3
+@6 | Vectors, distance and neighbours | u1 | Week 3
+L6.1 | Feature matrix X and target y | Rows are compounds, columns are features, y is the property. | L5.2, B.1 | Q3
+L6.2 | Standardising features | Subtract the mean and divide by the standard deviation, column by column. | L6.1, B.2 | Q1
+L6.3 | Distance between compounds | Euclidean distance in feature space as a measure of similarity. | L6.2, B.2 | Q2
+L6.4 | k nearest neighbours | Predict by averaging, or taking a vote of, the k closest compounds. | L6.3, L1.4 | Q2
+L6.5 | Correlation between columns | A number from -1 to +1 for how closely two columns move together. | L6.1, B.3 |
+@7 | Fitting a line | u2 | Week 4
+L7.1 | Linear model and residuals | y = wx + b, and the gap between measured and predicted. | L6.1, B.3 | Q1, Q2, Q4
+L7.2 | Least squares | Choose the line with the smallest sum of squared residuals. | L7.1 | Q2
+L7.3 | MAE and RMSE | Average error in real units; RMSE punishes big misses more. | L7.1, B.2 | Q2
+L7.4 | R squared | How much better the model is than predicting the mean. | L7.2, L2.3 | Q3
+@8 | Gradient descent and many features | u2 | Week 4
+L8.1 | Loss surface and gradient descent | Step downhill on the loss, against its slope. | L7.2, B.4 | Q1
+L8.2 | Learning rate | Too small crawls, too large overshoots and diverges. | L8.1 | Q1, Q2
+L8.3 | Many features, one weight each | y = Xw + b, and reading standardised weights. | L7.2, L6.2 | Q3
+L8.4 | Parity plot | Predicted against measured, with the perfect line drawn in. | L7.3, L2.2 |
+@9 | Curves and overfitting | u2 | Week 5
+L9.1 | Polynomial regression | Linear regression on x, x squared, x cubed and so on. | L8.3 | Q1
+L9.2 | Underfitting and overfitting | Training error always falls with flexibility; test error falls, then rises. | L9.1, L2.2, L7.3 | Q1
+L9.3 | Band-gap bowing | Alloy physics gives the curve its shape: a degree-2 term in composition. | L9.1 | Q2
+L9.4 | Learning curves | Error against number of training rows: more data, or a better model? | L9.2 | Q3
+@10 | Cross-validation and regularisation | u2 | Week 5
+L10.1 | k-fold cross-validation | Every row is tested once; train on the rest. | L9.2 | Q1
+L10.2 | Ridge and lasso | Add a price on large weights; lasso drops features completely. | L8.3, L9.2 | Q2
+L10.3 | Choosing alpha | Pick the regularisation strength by CV, never on the test set. | L10.1, L10.2 | Q2, Q3
+L10.4 | Mean and standard deviation | Centre and spread of a list of scores. | B.2 | Q1
+L10.5 | Reporting mean and spread | Two models differ only if the gap is larger than the spread. | L10.1, L10.4 | Q1
+@11 | Logistic regression | u3 | Week 6
+L11.1 | Labels as 0 and 1 | Metal or non-metal, and why a straight line is a poor classifier. | L7.1, L1.4 | Q2
+L11.2 | Sigmoid and probability | Squash a linear score into a number between 0 and 1. | L11.1 | Q1, Q2
+L11.3 | Decision boundary | The line where the score is zero separates the two classes. | L11.2, L8.3 | Q2, Q3
+L11.4 | Log loss | Confident and wrong costs the most. | L11.2, L8.1 | Q4
+@12 | Judging a classifier | u3 | Week 6
+L12.1 | Confusion matrix | True and false positives and negatives in four boxes. | L11.3, L2.2 | Q1
+L12.2 | Accuracy trap | With unequal classes a do-nothing model looks good. | L12.1, L2.3 | Q1, Q3
+L12.3 | Precision, recall and F1 | Of those flagged, how many were right; of the real ones, how many were found. | L12.1 | Q1, Q2
+L12.4 | Choosing a threshold | Trade misses against false alarms according to their cost. | L12.3, L11.2 | Q2, Q3
+L12.5 | ROC curve and AUC | Every threshold on one plot. | L12.4 |
+L12.6 | Why stability is hard to classify | Small energy errors flip compounds across the hull. | L12.3, L3.4 |
+@13 | Decision trees | u3 | Week 7
+L13.1 | Splits and boxes | Yes/no questions cut feature space into boxes. | L6.1, L1.4 | Q2
+L13.2 | Gini impurity | Score a split by how pure its branches are. | L13.1, B.2 | Q1, Q2
+L13.3 | Regression trees | Each leaf predicts the average of its training values. | L13.1, L7.3 |
+L13.4 | Tree depth and overfitting | A deep tree memorises; limit depth and validate. | L13.3, L10.1 | Q3
+@14 | Random forests and feature importance | u3 | Week 7
+L14.1 | Bagging: average many trees | Averaging cancels the wobble of single trees. | L13.4 | Q1, Q2
+L14.2 | Bootstrap and out-of-bag rows | Draw rows with replacement; test on the rows left out. | L14.1 | Q3
+L14.3 | Spread of the trees as uncertainty | Disagreement between trees is a rough error bar. | L14.1, L10.4 | Q1
+L14.4 | Feature importance | Shuffle one column and see how much the error rises; correlated features share. | L14.1, L6.5, L7.4 | Q4
+L14.5 | Forests cannot extrapolate | Averages of training values never exceed the largest one. | L13.3, L14.1 | Q5
+@15 | Baselines, pipelines and leakage | u3 | Week 8
+L15.1 | Data leakage | Test information reaches the model, so the score is too good. | L10.1 | Workflows A to D
+L15.2 | Leaks in materials data | Preprocessing, polymorphs, chemical families, target hidden in a feature. | L15.1, L4.2, L6.2 | Workflows B and D
+L15.3 | Pipelines | Keep scaling and selection inside each training fold. | L15.1, L6.2 | Workflows A and C
+L15.4 | Group splits | Keep related compounds on the same side of the split. | L15.2 | Workflow C
+L15.5 | Honest reporting against baselines | Quote the model beside the mean and a one-feature model. | L2.3, L10.5 | Baselines
+@16 | Hyperparameters and benchmarks | u3 | Week 8
+L16.1 | Parameters and hyperparameters | Learned from data, or chosen before training. | L10.3, L13.4, L6.4 | Q1
+L16.2 | Grid and random search | Try settings with CV and keep the best. | L16.1 | Q2
+L16.3 | Train, validation and test sets | Fit on one, choose on another, report on the third; nested CV. | L16.2 | Q3
+L16.4 | Benchmarks | Same data, same splits, same metric: Matbench. | L16.3, L15.4 | Q4
+L16.5 | Planning a fair comparison | Target, baseline, split, search, metric and spread: mini-project 1. | L16.3, L15.3, L15.5 | Q3
+@17 | Clustering | u4 | Week 10
+L17.1 | Unsupervised learning | Features but no target. | L1.4, L6.1 |
+L17.2 | k-means | Assign each point to its nearest centroid, move the centroids, repeat. | L17.1, L6.3 | Q1, Q2
+L17.3 | Choosing k | Inertia, the elbow and the silhouette score. | L17.2 | Q3
+L17.4 | DBSCAN | Grow clusters from dense cores and leave noise unassigned. | L17.2 | Q4
+L17.5 | Checking clusters with chemistry | Clusters are hypotheses; look at what is inside. | L17.3, B.6 |
+@18 | PCA and materials maps | u4 | Week 10
+L18.1 | Principal components | New axes along the directions of greatest spread. | L6.2, L6.5 | Q3
+L18.2 | Explained variance and scree plot | How much each component keeps, and how many to keep. | L18.1 | Q1, Q3
+L18.3 | Loadings | How the original features make up a component, which gives it a chemical name. | L18.1, B.6 | Q2
+L18.4 | Materials maps and their limits | A 2D view hides variance, and t-SNE distances mislead. | L18.2, L18.3 | Q1, Q2, Q4
+@19 | Images as arrays | u4 | Week 11
+L19.1 | Pixels as numbers | An image is a table of brightness values; the scale bar sets the pixel size. | L2.1, B.1 | Q4
+L19.2 | Histogram and threshold | Two phases give two peaks; cut between them. | L19.1 | Q1, Q2
+L19.3 | Otsu's method | Choose the threshold that makes both groups most uniform. | L19.2, L10.4 |
+L19.4 | Smoothing filters | A small window slides over the image and averages neighbours. | L19.1, B.2 | Q3
+L19.5 | What contrast means | Topography, atomic number or etching can all set the brightness. | L19.1, B.7 |
+@20 | Segmenting microstructures | u4 | Week 11
+L20.1 | Segmentation by k-means | Treat pixels as data points and cluster them. | L17.2, L19.2 | Q3
+L20.2 | Phase fraction with spread | Count pixels over several images; area fraction estimates volume fraction. | L20.1, L10.5 | Q1, Q2
+L20.3 | When pixel clustering fails | Uneven light, texture and scratches. | L20.1, L19.4, L19.5 | Q3
+L20.4 | Choosing the technique | Optical, SEM, EBSD or XRD for the question asked. | L20.2, B.7 | Q4
+@21 | Neurons and layers | u5 | Week 12
+L21.1 | A neuron | Weighted sum plus bias, then an activation. | L8.3 | Q1
+L21.2 | Activation functions | ReLU and sigmoid add the bend; without them layers collapse to a line. | L21.1, L11.2 | Q1, Q4
+L21.3 | Forward pass through layers | Numbers flow from input to output, layer by layer. | L21.2 | Q1, Q2
+L21.4 | Kinks add up to curves | Enough ReLU units can follow any smooth curve. | L21.3 | Q4
+L21.5 | Counting parameters | Inputs times outputs plus biases, often more than the rows of data. | L21.3, L9.2 | Q3
+@22 | Loss, backprop and PyTorch | u5 | Week 12
+L22.1 | Training as descent on the loss | The gradient-descent rule from week 4 with many more weights. | L21.3, L8.2 | Q3
+L22.2 | Backpropagation | The chain rule applied from the loss backwards. | L22.1, B.4 | Q2
+L22.3 | The PyTorch training loop | zero_grad, forward, loss, backward, step. | L22.2, B.1 | Q4
+L22.4 | Training and validation loss curves | Watch both; validation turning up means overfitting. | L22.1, L16.3 |
+L22.5 | Network or forest on a table? | Compare fairly; small tables often favour the forest. | L22.4, L14.1, L16.5 |
+@23 | Training dynamics | u5 | Week 13
+L23.1 | Learning rate in networks | The first knob to tune. | L22.4, L8.2 | Q1
+L23.2 | Epochs, batches and steps | One pass over the data, in chunks, one update each. | L22.3 | Q2
+L23.3 | SGD, momentum and Adam | Three ways to turn gradients into steps. | L23.2, L23.1 | Q4
+L23.4 | Diagnosing loss curves | Read level, gap and shape to name the problem. | L23.1, L22.4 | Q1
+L23.5 | Early stopping | Stop when validation loss stops improving; keep the best weights. | L23.4, L23.2 | Q3
+@24 | Regularising and retraining networks | u5 | Week 13
+L24.1 | Dropout | Switch neurons off at random during training. | L23.4, L14.1 | Q1, Q2
+L24.2 | Weight decay | The ridge penalty applied to a network. | L23.4, L10.2 | Q1, Q2
+L24.3 | Scaling network inputs | Unscaled inputs make the loss explode. | L22.3, L15.3 | Q1
+L24.4 | Data size: when a network pays off | Forests win on small tables, networks on large ones. | L22.5, L9.4 | Q3
+L24.5 | Seeds and retraining | Report the spread over seeds; update with new data and recheck the old. | L23.5, L10.5 | Q1, Q4
+@25 | Convolutional networks | u5 | Week 14
+L25.1 | Why not an MLP on pixels? | Too many weights, and neighbouring pixels are ignored. | L21.5, L19.1 | Q2
+L25.2 | Convolution | A small learned filter slides: multiply, add, move. | L25.1, L19.4 | Q1, Q2
+L25.3 | CNN layers and pooling | Conv, ReLU, pool, repeat, then a dense layer. | L25.2, L21.2 | Q2
+L25.4 | Transfer learning | Start from a trained network, replace the last layer and fine-tune. | L25.3, L24.5 | Q3
+L25.5 | Augmentation | Flips, rotations and brightness changes as extra training data. | L25.3, L9.4 |
+L25.6 | Judging a defect classifier | A confusion matrix with six classes. | L25.4, L12.1 | Q4
+@26 | Graph networks for crystals | u5 | Week 14
+L26.1 | Why structure matters | Rutile and anatase need a model that sees atom positions. | L5.3 | Q3
+L26.2 | A crystal as a graph | Atoms are nodes, neighbours within a cutoff are edges, with repeating boundaries. | L26.1, B.5 | Q1
+L26.3 | Message passing | Each atom updates itself from its neighbours with learned weights. | L26.2, L22.2 | Q2
+L26.4 | From atoms to one prediction | Average over atoms, then a small MLP. | L26.3, L21.3 |
+L26.5 | Order does not matter | Renumbering the atoms leaves the graph unchanged. | L26.2 | Q3
+@27 | From DFT to ML potentials | u6 | Week 15
+L27.1 | The gap ML potentials fill | Near-DFT accuracy with cost linear in the number of atoms. | L1.2, L3.1 | Q3
+L27.2 | Force is minus the slope | F = -dE/dx on the energy surface. | B.4 | Q2
+L27.3 | Energy as a sum of atom energies | Each atom sees only its neighbours within a cutoff. | L27.1, L26.3 | Q3
+L27.4 | Training on energies and forces | DFT snapshots, distorted ones included; the DFT error is inherited. | L27.2, L27.3, L3.2 | Q4
+L27.5 | Bulk modulus from an E-V curve | Curvature at the minimum gives stiffness. | L27.4, B.4 | Q1
+@28 | Universal potentials in practice | u6 | Week 15
+L28.1 | Universal potentials | One model for most of the periodic table: MACE-MP, CHGNet. | L27.4, L4.1 | Q1
+L28.2 | Relaxing a crystal | Compute forces, move atoms downhill, repeat until forces are small. | L28.1, L27.2 | Q2
+L28.3 | Softening | Curvature, and so elastic moduli, come out too low. | L28.1, L27.5 | Table, Q3
+L28.4 | Stability screening with potentials | Matbench Discovery scores stable or unstable, not just energy error. | L28.2, L12.6 | Q4
+L28.5 | Trust, verify or reject | Potential first, DFT to confirm, experiment last. | L28.3, L28.4 | Table
+@29 | Inverse design and generative models | u6 | Week 16
+L29.1 | Forward and inverse design | From a target property back to a candidate material. | L1.4 | Forward or inverse
+L29.2 | Predictions with uncertainty | A mean and a spread for every untested candidate. | L14.3, L29.1 | Round 1
+L29.3 | Exploit or explore: UCB | Score each candidate by mean plus spread. | L29.2 | Round 1, Reflect
+L29.4 | Active learning loop | Predict, pick, measure, retrain, repeat. | L29.3 | Rounds 2 and 3
+L29.5 | Generative models | Propose new structures, then filter by potential and DFT. | L29.1, L28.5 | Forward or inverse
+@30 | Self-driving labs and course wrap-up | u6 | Week 16
+L30.1 | Closed-loop labs | Active learning joined to robots that make and measure. | L29.4 | Q2
+L30.2 | Checking an autonomous claim | A-Lab and why automated XRD identification needs scepticism. | L30.1, B.7, L15.1 | Q3
+L30.3 | The whole course as one pipeline | Data, features, models, honest judging, decisions. | L30.1, L16.5, L28.5 | Q1, Q4
