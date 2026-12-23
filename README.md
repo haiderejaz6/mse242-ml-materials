@@ -15,6 +15,8 @@ Built with [Jupyter Book](https://jupyterbook.org) and published to GitHub Pages
 | `lectures/manim/` | Manim sources for all 30 lecture decks |
 | `_extra/worksheets/*.pdf` | Student class worksheets, one per lecture, served at `/worksheets/` |
 | `_extra/slides/*.html` | Rendered manim-slides decks, served at `/slides/` |
+| `knowledge-graph.md`, `knowledge_graph/` | Knowledge graph page and its source: edit `topics.txt` or `related.txt`, then run `python knowledge_graph/build.py` |
+| `_extra/knowledge-graph/` | Built graph (do not edit by hand), served at `/knowledge-graph/` |
 | `_toc.yml`, `_config.yml` | Table of contents and book settings |
 
 ## Adding a week

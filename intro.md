@@ -14,5 +14,6 @@ This site holds the lecture material for the course: the animated concept slides
 
 - [Syllabus](syllabus.md): what the course covers and how it runs
 - [Schedule](schedule.md): the week-by-week plan
+- [Knowledge graph](knowledge-graph.md): how the topics connect, and what each one needs first
 - [Readings](readings.md): textbooks and papers
 - [Week 1: Why ML in materials?](lectures/week01/index.md)
