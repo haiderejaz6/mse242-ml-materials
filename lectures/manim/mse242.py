@@ -131,8 +131,27 @@ def neuron(label, color=BLUE, r=0.32, size=22):
     return VGroup(c, T(label, size, "#FFFFFF", "BOLD").move_to(c))
 
 
+def next_slide_after(self, *args, notes="", **kwargs):
+    """next_slide() whose notes belong to the slide just finished.
+
+    manim-slides gives notes to the slide that is about to start. These decks write
+    next_slide(notes=...) at the end of what the notes describe, so without this the notes
+    show one click late and the last ones of every scene are lost.
+    """
+    if notes:
+        drawn = self._current_animation > self._start_animation
+        done = self._base_slide_config if drawn or not self._slides else self._slides[-1]
+        done.notes = done.notes or notes
+    Slide.next_slide(self, *args, **kwargs)
+
+
 class Base(Slide):
     max_duration_before_split_reverse = None
+    next_slide = next_slide_after
+
+    def start_slide(self, notes=""):
+        """Plain manim-slides behaviour: notes go to the slide being started."""
+        Slide.next_slide(self, notes=notes)
 
     def clear_all(self):
         if self.mobjects:

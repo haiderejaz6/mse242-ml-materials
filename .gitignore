@@ -4,3 +4,8 @@ __pycache__/
 /media/
 /slides/
 .DS_Store
+lectures/manim/_cache/
+lectures/manim/media/
+lectures/manim/slides/
+lectures/manim/out/
+lectures/manim/logs/

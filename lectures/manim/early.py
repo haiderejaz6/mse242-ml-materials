@@ -3,6 +3,7 @@
 Existing scenes are reused unchanged by subclassing (new class names keep manim-slides files apart).
 """
 from mse242 import *
+from mse242 import next_slide_after
 from manim import Polygon, SurroundingRectangle, ReplacementTransform, Indicate, UR, UL
 import pathlib
 import sys
@@ -19,7 +20,8 @@ import w05_concepts as w05c  # noqa: E402
 
 def reuse(cls, name):
     """Subclass an existing week scene under a new, unique name."""
-    return type(name, (cls,), {"max_duration_before_split_reverse": None})
+    return type(name, (cls,), {"max_duration_before_split_reverse": None,
+                               "next_slide": next_slide_after})
 
 
 def scatter(ax, xs, ys, color=BLUE, r=0.08):
