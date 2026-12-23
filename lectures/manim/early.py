@@ -3,6 +3,7 @@
 Existing scenes are reused unchanged by subclassing (new class names keep manim-slides files apart).
 """
 from mse242 import *
+from mse242 import next_slide_after
 from manim import Polygon, SurroundingRectangle, ReplacementTransform, Indicate, UR, UL
 import pathlib
 import sys
@@ -19,7 +20,8 @@ import w05_concepts as w05c  # noqa: E402
 
 def reuse(cls, name):
     """Subclass an existing week scene under a new, unique name."""
-    return type(name, (cls,), {"max_duration_before_split_reverse": None})
+    return type(name, (cls,), {"max_duration_before_split_reverse": None,
+                               "next_slide": next_slide_after})
 
 
 def scatter(ax, xs, ys, color=BLUE, r=0.08):
@@ -34,6 +36,13 @@ class L01_S1_Title(Base):
 
 
 L01_S2_SearchSpace = reuse(w01c.S02_SearchSpace, "L01_S2_SearchSpace")
+class L01_S2b_Guess(Base):
+    def construct(self):
+        self.guess("How long for one number?", ["You need the band gap of one new compound.", "How long does each route take?"],
+                   ["make it and measure it", "one DFT calculation", "a trained ML model"],
+                   notes="Collect three guesses on the board as powers of ten in seconds. The next slide reveals them one by one.")
+
+
 L01_S3_CostLadder = reuse(w01c.S03_CostLadder, "L01_S3_CostLadder")
 L01_S4_WhatIsML = reuse(w01c.S04_WhatIsML, "L01_S4_WhatIsML")
 L01_S5_FourJobs = reuse(w01c.S05_FourJobs, "L01_S5_FourJobs")
@@ -103,6 +112,11 @@ class L02_S3_Split(Base):
 
 class L02_S4_Baseline(Base):
     def construct(self):
+        self.guess("Is this model any good?", ["A model predicts bulk modulus with an", "average error of 40 GPa. Is it a good model?"],
+                   ["yes", "no", "cannot tell"],
+                   notes="C. We need something to compare with. Always predicting the mean of our bulk modulus data is off by "
+                         "about 61 GPa, so 40 is better than nothing. On a set of similar alloys, 40 GPa could be hopeless.")
+        self.clear_all()
         hd = header("Always ask: better than what?")
         self.play(FadeIn(hd))
         tb = table([["task", "lazy baseline"],
@@ -134,6 +148,14 @@ class L03_S1_Title(Base):
 
 
 L03_S2_Sources = reuse(w02c.S02_Sources, "L03_S2_Sources")
+class L03_S2b_Guess(Base):
+    def construct(self):
+        self.guess("Is silicon an accident?", ["PBE gives silicon about half its measured gap.", "What will it do for GaN, diamond and NaCl?"],
+                   ["too small for all of them", "too large for all of them", "sometimes small, sometimes large"],
+                   notes="A, as the next slide shows. Ask why the difference between A and C matters: an error that always goes "
+                         "the same way can be corrected.")
+
+
 L03_S3_PBEGap = reuse(w02c.S03_PBEGap, "L03_S3_PBEGap")
 
 
@@ -147,7 +169,10 @@ class L03_S4_Formation(Base):
                       "= -0.75 eV/atom   (negative: stable vs elements)"], 24)
         calc[3].set_color(GREEN)
         under(calc, hd, 0.5)
-        for c in calc:
+        for i, c in enumerate(calc):
+            if i == 2:
+                self.ask("Work out the formation energy per atom.\nIs AB stable against its elements?", -1.2,
+                         notes="Give them one minute. Remind them: AB has two atoms per formula unit.")
             self.play(FadeIn(c), run_time=0.5)
         self.next_slide(notes="Per atom, so compounds of different sizes compare. The worksheet uses a different compound.")
         ax, deco = axes([0, 1, 0.25], [-0.9, 0.1, 0.2], "fraction of B", "eV/atom", 5.6, 2.4,
@@ -202,9 +227,11 @@ class L04_S4_Clean(Base):
                     ["real outlier", "diamond's very high modulus", "keep it!"]],
                    [2.3, 4.6, 2.6], 0.62, 21, fills={(6, 2): "#E8F5E9"})
         under(tb, hd, 0.5); keep_in(tb)
-        self.play(FadeIn(tb[0]))
+        self.play(FadeIn(tb[0]), *[FadeIn(r[:2]) for r in tb[1:]])
+        self.ask("What would you do with each one? One of them needs no fix.", -2.9,
+                 notes="Pairs, one minute. Then reveal the fixes row by row.")
         for r in tb[1:]:
-            self.play(FadeIn(r), run_time=0.4)
+            self.play(FadeIn(r[2]), run_time=0.4)
             self.next_slide()
         self.next_slide(notes="The last row matters most: an extreme value is not an error if it is real physics. "
                               "Two polymorphs with the same formula are not duplicates either. Write down every "
@@ -243,9 +270,12 @@ class L05_S3_Stats(Base):
                     ["mean abs. deviation", "0.33 × 1.23 + 0.67 × 0.62", "0.82"],
                     ["min, max", "", "1.31, 3.16"]], [3.0, 4.6, 2.0], 0.66, 22)
         tb.next_to(given, DOWN, buff=0.45).align_to(given, LEFT); keep_in(tb)
-        self.play(FadeIn(tb[0]))
+        self.play(FadeIn(tb[0]), *[FadeIn(r[0]) for r in tb[1:]])
+        self.ask("Work out the mean and the range before you see them.", -3.4,
+                 notes="One minute on paper. Watch for the common slip: a plain average (2.24) that ignores that there are "
+                       "two Cl for each Mg.")
         for r in tb[1:]:
-            self.play(FadeIn(r), run_time=0.5)
+            self.play(FadeIn(r[1:]), run_time=0.5)
             self.next_slide()
         msg = card("22 element properties × 6 statistics → one row of ~130 numbers (Magpie)", FW - 1.2, 0.9,
                    fill=PALE, stroke=ORANGE, size=22).next_to(tb, DOWN, buff=0.45)
@@ -265,7 +295,10 @@ class L05_S4_Blind(Base):
                     ["hardness", "hardest known", "soft, a lubricant"]], [2.8, 3.0, 3.4], 0.7, 24,
                    fills={(2, 1): "#F8D7D7", (2, 2): "#F8D7D7"})
         under(tb, hd, 0.6); keep_in(tb)
-        for r in tb:
+        for i, r in enumerate(tb):
+            if i == 2:
+                self.ask("Two very different materials. In how many of the\n132 features do they differ?", -2.6,
+                         notes="Take a few numbers from the class. The answer is zero.")
             self.play(FadeIn(r), run_time=0.4)
         self.next_slide(notes="Composition features are structure-blind. Fine for screening across chemistries, "
                               "useless for choosing between polymorphs. Week 14 fixes this with crystal graphs.")
@@ -288,6 +321,33 @@ class L06_S1_Title(Base):
 
 L06_S2_Matrix = reuse(w03c.S03_Matrix, "L06_S2_Matrix")
 L06_S3_Distance = reuse(w03c.S04_Distance, "L06_S3_Distance")
+class L06_S3b_Std(Base):
+    def construct(self):
+        hd = header("One standard deviation, by hand")
+        self.play(FadeIn(hd))
+        data = T("Melting points of four compounds (K):  200, 800, 1000, 1600", 26)
+        under(data, hd, 0.5)
+        self.play(FadeIn(data))
+        self.ask("Mean first. Then: how far is a typical compound from it?", -1.0,
+                 notes="Let them guess the typical distance before any formula: somewhere between 100 and 700.")
+        tb = table([["value", "minus mean", "squared", "z"],
+                    ["200", "-700", "490,000", "-1.4"], ["800", "-100", "10,000", "-0.2"],
+                    ["1000", "+100", "10,000", "+0.2"], ["1600", "+700", "490,000", "+1.4"]], [2.0, 2.4, 2.4, 2.0], 0.6, 24)
+        mean = T("mean = 3600 / 4 = 900 K", 26, BLUE).next_to(data, DOWN, buff=0.35).align_to(hd, LEFT)
+        tb.next_to(mean, DOWN, buff=0.35).align_to(hd, LEFT)
+        std = T("std = square root of (1,000,000 / 4) = 500 K", 26, BLUE).next_to(tb, DOWN, buff=0.35).align_to(hd, LEFT)
+        self.play(FadeIn(mean))
+        self.play(FadeIn(tb[0][:3]), *[FadeIn(r[:3]) for r in tb[1:]])
+        self.next_slide(notes="Square the distances so that minus signs do not cancel.")
+        self.play(FadeIn(std))
+        self.next_slide(notes="Average the four squares, then take the square root to get back to kelvin. StandardScaler divides by "
+                              "n as we do here; pandas .std() divides by n - 1 and would give 577.")
+        z = T("z = (value - mean) / std:  no units, spread 1", 26, GREEN).next_to(std, DOWN, buff=0.3).align_to(hd, LEFT)
+        self.play(FadeIn(z), FadeIn(tb[0][3]), *[FadeIn(r[3]) for r in tb[1:]])
+        self.next_slide(notes="Now melting point and electronegativity are both measured in 'typical distances from the mean', so "
+                              "neither drowns the other.")
+
+
 L06_S4_Nearest = reuse(w03c.S05_Nearest, "L06_S4_Nearest")
 
 
@@ -306,7 +366,8 @@ class L06_S5_KNN(Base):
         qd = Dot(ax.c2p(*q), radius=0.13, color=ORANGE)
         ql = T("?", 26, ORANGE, "BOLD").next_to(qd, UL, buff=0.05)
         self.play(FadeIn(qd), FadeIn(ql))
-        self.next_slide(notes="Numbers are band gaps in eV. The orange point is a new compound.")
+        self.ask("Guess\nits gap\n(eV)", 0.6, 3.6, 2.4, notes="Numbers are band gaps in eV. The orange point is a new compound. Ask how "
+                 "they guessed: most will have looked at the closest points, which is the method.")
         d = sorted(pts, key=lambda p: (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2)[:3]
         lns = VGroup(*[DashedLine(ax.c2p(*q), ax.c2p(x, y), color=ORANGE, stroke_width=3) for x, y, _ in d])
         self.play(Create(lns))
@@ -362,6 +423,8 @@ class L07_S4_R2(Base):
         for ax, deco, ln, res, dots, t in panels:
             self.play(Create(ax), FadeIn(deco), FadeIn(dots), Create(ln), FadeIn(t), run_time=0.8)
             self.play(Create(res))
+        self.ask("Compare the red sticks. R² = 0 means no better than the mean.\nWhere is this line between 0 and 1?", -3.1,
+                 notes="Vote: near 0.3, 0.6 or 0.9.")
         ss_tot = ((ys - ys.mean()) ** 2).sum()
         ss_res = ((ys - (k * xs + b0)) ** 2).sum()
         eq = T(f"R² = 1 - {ss_res:.1f} / {ss_tot:.1f} = {1 - ss_res / ss_tot:.2f}", 28, BLUE, "BOLD").move_to([0, -3.1, 0])
@@ -394,12 +457,16 @@ class L08_S3_Rate(Base):
         hd = header("The learning rate: step size")
         self.play(FadeIn(hd))
         f = lambda w: (w - 3) ** 2
-        groups = []
+        panels = []
         for k, (name, lr, col) in enumerate([("small: slow", 0.15, GREEN), ("too big: overshoots", 0.95, RED)]):
             ax, deco = axes([0, 6, 1], [0, 9, 3], "w", "loss", 4.2, 3.4)
             g = VGroup(ax, deco).move_to([-2.7 + 5.4 * k, -0.3, 0]); keep_in(g)
             self.play(Create(ax), FadeIn(deco), Create(curve(ax, f, 0, 6, BLUE, 60, 4)),
-                      FadeIn(T(name, 24, col, "BOLD").next_to(g, DOWN, buff=0.2)), run_time=0.8)
+                      FadeIn(T(f"rate {lr}", 24, col, "BOLD").next_to(g, UP, buff=0.15)), run_time=0.8)
+            panels.append((ax, g, name, lr, col))
+        self.ask("Six steps each from w = 0.2.\nWhich one ends closer to the bottom?", -3.1,
+                 notes="Many students expect the bigger step to win.")
+        for ax, g, name, lr, col in panels:
             w = 0.2
             d = Dot(ax.c2p(w, f(w)), radius=0.1, color=col)
             self.add(d)
@@ -408,11 +475,36 @@ class L08_S3_Rate(Base):
                 self.play(Create(Line(ax.c2p(w, f(w)), ax.c2p(w2, f(w2)), color=col, stroke_width=3)),
                           d.animate.move_to(ax.c2p(w2, f(w2))), run_time=0.3)
                 w = w2
+            self.play(FadeIn(T(name, 24, col, "BOLD").next_to(g, DOWN, buff=0.2)))
         self.next_slide(notes="Left: steady progress. Right: each step jumps across the valley; a little bigger and "
                               "it diverges. The worksheet tries two rates on a real loss.")
 
 
 L08_S4_Multi = reuse(w04c.S04_Multi, "L08_S4_Multi")
+
+
+class L08_S4b_Row(Base):
+    def construct(self):
+        hd = header("One row times the weights")
+        self.play(FadeIn(hd))
+        tb = table([["feature", "this compound", "weight", "product"],
+                    ["volume per atom", "+0.5", "-25.7", "-12.9"], ["melting point", "+1.0", "+44.6", "+44.6"],
+                    ["electronegativity", "-1.0", "+11.9", "-11.9"], ["valence electrons", "0.0", "+9.3", "0.0"]],
+                   [3.2, 2.5, 1.8, 1.9], 0.65, 24)
+        under(tb, hd, 0.5)
+        cap = T("features are standardised: 0 is an average compound, +1 is one std above", 22, GREY)
+        cap.next_to(tb, DOWN, buff=0.25).align_to(hd, LEFT)
+        self.play(*[FadeIn(r[:3]) for r in tb], FadeIn(cap))
+        self.ask("b = 136 GPa. Predict the bulk modulus of this compound.", -2.3,
+                 notes="An invented compound, with the weights from the last slide. b is the prediction for an average "
+                       "compound, because all its features are 0.")
+        self.play(*[FadeIn(r[3]) for r in tb])
+        eq = lines(["sum of products = -12.9 + 44.6 - 11.9 + 0 = 19.8", "K = 19.8 + 136 = about 156 GPa"], 28)
+        eq[1].set_color(GREEN)
+        eq.next_to(cap, DOWN, buff=0.6).align_to(hd, LEFT)
+        self.play(FadeIn(eq))
+        self.next_slide(notes="Multiply pair by pair, then add: a dot product. X @ w does this for every row of the table at once. The "
+                              "same sum comes back inside a neuron in lecture 21.")
 
 
 class L08_S5_Parity(Base):
@@ -454,7 +546,35 @@ class L09_S1_Title(Base):
 
 
 L09_S2_Overfit = reuse(w05c.S02_Overfit, "L09_S2_Overfit")
+class L09_S2b_Guess(Base):
+    def construct(self):
+        self.guess("Keep adding flexibility", ["We raise the polynomial degree from 1 to 10.", "Sketch two curves: error on the training data,", "and error on new data."],
+                   ["both keep falling", "training falls, new data falls then rises", "both fall, then rise"],
+                   notes="B. Let two students draw their curves on the board before the next slide.")
+
+
 L09_S3_UCurve = reuse(w05c.S03_UCurve, "L09_S3_UCurve")
+
+
+class L09_S3b_Names(Base):
+    def construct(self):
+        hd = header("Names for the two ends, and for the data")
+        self.play(FadeIn(hd))
+        cs = VGroup(card("left end: underfit\nHIGH BIAS\ntoo simple, wrong in the\nsame way every time", 4.6, 2.3, size=26),
+                    card("right end: overfit\nHIGH VARIANCE\ntoo flexible, changes with\nevery new training set", 4.6, 2.3, fill=PALE, stroke=ORANGE, size=26))
+        cs.arrange(RIGHT, buff=0.5).next_to(hd, DOWN, buff=0.5)
+        self.play(FadeIn(cs))
+        self.next_slide(notes="Link to the last slides: degree 1 is high bias, degree 7 is high variance.")
+        bar = VGroup()
+        for name, use, w, f in [("training", "fit the weights", 5.4, LIGHT), ("validation", "choose the model", 2.2, "#E3F1E4"),
+                                ("test", "once, at the end", 2.1, PALE)]:
+            bar.add(card(f"{name}\n{use}", w, 1.1, fill=f, size=24))
+        bar.arrange(RIGHT, buff=0).next_to(cs, DOWN, buff=0.7).set_x(0)
+        self.play(FadeIn(bar))
+        self.play(FadeIn(T("We find the sweet spot on validation data, not on the test data.", 26, RED).next_to(bar, DOWN, buff=0.5)))
+        self.next_slide(notes="Validation data: rows held back from training and used to compare models. If we chose the degree on the "
+                              "test set, the test score would no longer be an honest exam. Cross-validation, next lecture, reuses "
+                              "the training rows for this job.")
 
 
 class L09_S4_Bowing(Base):
@@ -495,7 +615,8 @@ class L09_S5_LearningCurves(Base):
             g = VGroup(ax, deco).move_to([-2.7 + 5.4 * j, -0.2, 0]); keep_in(g)
             self.play(Create(ax), FadeIn(deco), Create(curve(ax, tr, 0.3, 10, BLUE)),
                       Create(curve(ax, va, 0.3, 10, ORANGE)), FadeIn(T(name, 24, INK, "BOLD").next_to(g, UP, buff=0.15)))
-            self.play(FadeIn(T(msg, 20, GREY).next_to(g, DOWN, buff=0.2)))
+            self.ask("Would more rows help this model?", -3.4, notes="Blue is training error, orange is validation error.")
+            self.play(FadeIn(keep_in(T(msg, 20, GREY).next_to(g, DOWN, buff=0.2))))
             self.next_slide(notes=["Underfitting: training and validation error meet at a high level. A more flexible "
                                    "model or better features would help; more rows will not.",
                                    "Overfitting: low training error, much higher validation error, gap still closing. "

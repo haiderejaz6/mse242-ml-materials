@@ -21,12 +21,14 @@ class L23_S2_Rate(Base):
             ax, deco = axes([-1, 5, 1], [0, 5, 1], "w", "loss", 3.0, 2.6)
             g = VGroup(ax, deco).move_to([-3.6 + 3.6 * k, 0.3, 0])
             c = curve(ax, f, -1, 5, BLUE, 50, 4)
+            rate = T(f"rate {lr}", 24, col, "BOLD").next_to(g, UP, buff=0.15)
             lab = T(name, 24, col, "BOLD").next_to(g, DOWN, buff=0.2)
-            groups.append((ax, g, c, lab, lr, col))
-        for ax, g, c, lab, lr, col in groups:
-            self.play(Create(ax), FadeIn(g[1]), Create(c), FadeIn(lab), run_time=0.8)
-        self.next_slide(notes="Same loss bowl three times. Only the step size changes.")
-        for ax, g, c, lab, lr, col in groups:
+            groups.append((ax, g, c, lab, lr, col, rate))
+        for ax, g, c, lab, lr, col, rate in groups:
+            self.play(Create(ax), FadeIn(g[1]), Create(c), FadeIn(rate), run_time=0.8)
+        self.ask("Same bowl, three learning rates.\nWhat will each ball do in six steps?", -3.0,
+                 notes="Same loss bowl three times. Only the step size changes.")
+        for ax, g, c, lab, lr, col, rate in groups:
             w = 1.2 if lr > 2 else -0.6
             d = Dot(ax.c2p(w, min(f(w), 5)), radius=0.09, color=col)
             self.add(d)
@@ -38,6 +40,7 @@ class L23_S2_Rate(Base):
                 path.add(seg)
                 self.play(Create(seg), d.animate.move_to(ax.c2p(w2, min(f(w2), 5))), run_time=0.25)
                 w = w2
+            self.play(FadeIn(lab), run_time=0.4)
         msg = card("Too small: crawls.  Right: settles.\nToo big: bounces outwards and diverges (NaN).", FW - 1.2, 1.2,
                    fill=PALE, stroke=ORANGE, size=26).move_to([0, -3.0, 0])
         self.play(FadeIn(msg))
@@ -142,7 +145,8 @@ class L23_S6_Stop(Base):
         self.play(FadeIn(tb))
         rule = T("Patience 2: stop after 2 epochs in a row with no new best.", 24).next_to(tb, DOWN, buff=0.5)
         self.play(FadeIn(rule))
-        self.next_slide(notes="Walk along the row with the class.")
+        self.ask("At which epoch does training stop, and which weights do we keep?", -2.6,
+                 notes="Half a minute alone, then walk along the row with the class.")
         best = 99
         bad = 0
         log = VGroup()
@@ -201,7 +205,7 @@ class L24_S2_Dropout(Base):
         crosses = None
         for step in range(3):
             off = [(l, j) for l in (1, 2) for j in range(6) if rng.random() < 0.3]
-            g = VGroup(*[Cross(lay[l][j], stroke_color=RED, stroke_width=5, scale_factor=0.9) for l, j in off])
+            g = VGroup(*[Cross(lay[l][j][0], stroke_color=RED, stroke_width=5, scale_factor=0.9) for l, j in off])
             dim = [lay[l][j] for l, j in off]
             if crosses is None:
                 self.play(FadeIn(g), *[m.animate.set_opacity(0.25) for m in dim])

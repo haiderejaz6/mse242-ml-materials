@@ -8,11 +8,11 @@ How to avoid fooling yourself: leakage, pipelines, group splits, hyperparameter 
 
 The slides cover:
 
-1. Leakage: the test set whispers to the model
-2. Four common leaks in materials ML
-3. A Pipeline keeps every step inside the fold
-4. Random split vs group split
-5. Always show a baseline
+1. Better than what? Two baselines and a forest on our band-gap data
+2. Leak one: a step that saw the test rows (a good score from random numbers)
+3. Leak two: relatives on both sides (predicting oxides with no oxides in training)
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L15_worksheet.pdf" target="_blank" rel="noopener">Find the leak</a> (PDF, done on paper in pairs at the end of the lecture).
 
@@ -22,11 +22,13 @@ Class worksheet: <a href="../../worksheets/L15_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. Learned vs chosen
-2. Grid search vs random search
-3. Train, validate, test: three jobs
+1. Learned or chosen?
+2. Let cross-validation choose: grid and random search
+3. Train, validate, test: why the winner's score is too good
 4. Benchmarks: same data, same splits, same metric
 5. Mini-project 1
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L16_worksheet.pdf" target="_blank" rel="noopener">Design a fair comparison</a> (PDF, done on paper in pairs at the end of the lecture).
 

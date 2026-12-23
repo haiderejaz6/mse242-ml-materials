@@ -80,6 +80,7 @@ class L17_S4_ChooseK(Base):
         line = VGroup(*[Line(pts[i], pts[i + 1], color=BLUE, stroke_width=5) for i in range(7)])
         dots = VGroup(*[Dot(p, radius=0.07, color=BLUE) for p in pts])
         self.play(Create(ax), FadeIn(deco), Create(line), FadeIn(dots))
+        self.ask("Which k would you choose, and why not k = 8,\nwhere inertia is lowest?", -3.3, notes="Let two students defend different answers.")
         elbow = Circle(radius=0.3, color=RED, stroke_width=5).move_to(pts[2])
         self.play(Create(elbow))
         txt = lines(["Inertia: sum of squared", "distances to centroids.", "It always falls as k grows.", "",
@@ -105,6 +106,8 @@ class L17_S5_DBSCAN(Base):
         plot_left(ax, deco, -1.0, -1.3)
         dots = VGroup(*[Dot(ax.c2p(*p), radius=0.08, color=GREY) for p in P])
         self.play(Create(ax), FadeIn(deco), FadeIn(dots))
+        self.ask("k-means with k = 2: where would it cut? And the two lonely points?", 2.1,
+                 notes="It would cut the curved cluster in two and push the lonely points into a cluster.")
         scale = ax.x_length / 9
         ring = Circle(radius=0.8 * scale, color=BLUE, stroke_width=4).move_to(ax.c2p(*moon[0]))
         self.play(Create(ring))

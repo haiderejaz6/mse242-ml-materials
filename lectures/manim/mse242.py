@@ -131,8 +131,27 @@ def neuron(label, color=BLUE, r=0.32, size=22):
     return VGroup(c, T(label, size, "#FFFFFF", "BOLD").move_to(c))
 
 
+def next_slide_after(self, *args, notes="", **kwargs):
+    """next_slide() whose notes belong to the slide just finished.
+
+    manim-slides gives notes to the slide that is about to start. These decks write
+    next_slide(notes=...) at the end of what the notes describe, so without this the notes
+    show one click late and the last ones of every scene are lost.
+    """
+    if notes:
+        drawn = self._current_animation > self._start_animation
+        done = self._base_slide_config if drawn or not self._slides else self._slides[-1]
+        done.notes = done.notes or notes
+    Slide.next_slide(self, *args, **kwargs)
+
+
 class Base(Slide):
     max_duration_before_split_reverse = None
+    next_slide = next_slide_after
+
+    def start_slide(self, notes=""):
+        """Plain manim-slides behaviour: notes go to the slide being started."""
+        Slide.next_slide(self, notes=notes)
 
     def clear_all(self):
         if self.mobjects:
@@ -149,10 +168,35 @@ class Base(Slide):
         self.play(FadeIn(sub))
         self.next_slide(notes=notes)
 
+    def ask(self, text, y=-3.4, x=0, w=FW - 1.2, notes=""):
+        """Guess-first pause: show a question over an empty part of the slide, wait for a click, remove it."""
+        n = text.count("\n") + 1
+        q = card(text, w, 0.45 + 0.42 * n, fill=PALE, stroke=ORANGE, size=26).move_to([x, y, 0])
+        self.play(FadeIn(q))
+        self.next_slide(notes=notes)
+        self.play(FadeOut(q), run_time=0.4)
+
+    def guess(self, title, question, options=(), notes=""):
+        """A slide that only asks. The next slide holds the answer."""
+        hd = header(title)
+        tag = under(T("GUESS FIRST", 20, ORANGE, "BOLD"), hd, 0.3)
+        q = lines(question, 30, buff=0.22).next_to(tag, DOWN, buff=0.5).align_to(hd, LEFT)
+        self.play(FadeIn(hd), FadeIn(tag), FadeIn(q))
+        last = q
+        if options:
+            last = VGroup(*[card(f"{k}   {o}", FW - 1.2, 0.8, size=26) for k, o in zip("ABCD", options)]).arrange(DOWN, buff=0.22)
+            last.next_to(q, DOWN, buff=0.6 if len(question) < 3 else 0.4).align_to(hd, LEFT)
+            self.play(LaggedStart(*[FadeIn(c) for c in last], lag_ratio=0.2))
+        self.play(FadeIn(T("Commit to an answer, then click", 24, GREY).next_to(last, DOWN, buff=0.6 if len(question) < 3 else 0.3).set_x(0)))
+        self.next_slide(notes=notes)
+
     def wrap(self, points, worksheet, nxt, notes=""):
         hd = header("Today in three lines")
         self.play(FadeIn(hd))
-        b = under(bullets(points, 28), hd, 0.6)
+        b = bullets(points, 28)
+        if b.width > FW - 1.2:
+            b.scale_to_fit_width(FW - 1.2)
+        under(b, hd, 0.6)
         self.play(LaggedStart(*[FadeIn(x) for x in b], lag_ratio=0.3), run_time=2)
         ws = card("Worksheet: " + worksheet, FW - 1.2, 1.0, fill=PALE, stroke=ORANGE, size=26)
         ws.next_to(b, DOWN, buff=0.7).align_to(hd, LEFT)

@@ -105,6 +105,8 @@ class L21_S4_Forward(Base):
         xv = VGroup(T("= 1", 24, BLUE, "BOLD").next_to(layers[0][0], UP, buff=0.15),
                     T("= 2", 24, BLUE, "BOLD").next_to(layers[0][1], DOWN, buff=0.15))
         self.play(FadeIn(xv))
+        self.ask("Work out\nh1, h2 and y\non paper.", 0.4, 3.4, 3.2, notes="Two minutes. The next clicks show each step. A common slip is to forget "
+                 "the ReLU or the output bias.")
         calc = lines(["x = (1, 2)", "h1 = ReLU(0.5·1 + 0.5·2)", "   = ReLU(1.5) = 1.5",
                       "h2 = ReLU(-1·1 + 1·2)", "   = ReLU(1) = 1", "y = 2·1.5 + 3·1 - 0.5", "   = 5.5"], 20)
         calc.move_to([3.3, -0.4, 0])
@@ -172,8 +174,12 @@ class L21_S6_Count(Base):
                     ["network", "", "", "10,625"]], [2.4, 1.9, 1.6, 1.9], 0.62, 24,
                    fills={(4, 3): PALE})
         tb.next_to(rule, DOWN, buff=0.45).set_x(0)
-        for r in tb:
-            self.play(FadeIn(r), run_time=0.5)
+        for r in tb[:4]:
+            self.play(FadeIn(r[0]), run_time=0.3)
+        self.ask("132 features, layers of 64, 32 and 1. How many numbers does it learn?\nHundreds, thousands or millions?", -2.6,
+                 notes="Vote, then fill in the table with the rule at the top.")
+        for i, r in enumerate(tb):
+            self.play(FadeIn(r[1:] if i < 4 else r), run_time=0.5)
         self.next_slide(notes="132 Magpie features feeding a small two-hidden-layer network.")
         warn = card("Band-gap data: 4,604 compounds.\nMore knobs than rows!", 7.0, 1.2, fill=PALE,
                     stroke=RED, size=26).next_to(tb, DOWN, buff=0.45)

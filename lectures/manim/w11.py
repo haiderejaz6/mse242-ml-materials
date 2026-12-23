@@ -150,6 +150,7 @@ class L19_S5_Filter(Base):
         self.play(Create(win))
         for (i, j) in [(1, 2), (1, 3), (2, 1), (2, 2)]:
             self.play(win.animate.move_to(cells[i * 5 + j]), run_time=0.5)
+        self.ask("Centre 250,\neight neighbours 50.\nThe average is ?", 0.4, 3.0, 4.2, notes="Half a minute of arithmetic.")
         res = lines(["centre pixel 250 with eight 50s:", "(250 + 8 x 50) / 9 = 72", "", "speckle gone, edges blur a little",
                      "", "a filter = a small grid of weights", "week 14: the network learns them"], 24)
         res[1].set_color(RED); res[6].set_color(BLUE)
@@ -265,7 +266,7 @@ class L20_S4_Fails(Base):
                          "always overlay the result on the image and look"], 24)
         fixes.next_to(cap, DOWN, buff=0.4).align_to(cap, LEFT)
         self.play(LaggedStart(*[FadeIn(x) for x in fixes], lag_ratio=0.3))
-        self.next_slide(notes="Supervised CNN segmentation (U-Net, week 14) handles texture but needs labelled images.")
+        self.next_slide(notes="Supervised CNN segmentation (U-Net, lecture 25) handles texture but needs labelled images.")
 
 
 class L20_S5_Technique(Base):
@@ -289,7 +290,9 @@ class L20_S5_Technique(Base):
                    ["pearlite lamellar spacing, 0.2 µm", "SEM"], ["texture of a rolled sheet", "EBSD"],
                    ["retained austenite fraction", "XRD"]], [5.6, 2.2], 0.5, 22)
         q.next_to(x, DOWN, buff=0.3)
-        self.play(FadeIn(q))
+        self.play(*[FadeIn(r[0]) for r in q], FadeIn(q[0][1]))
+        self.ask("Pick a\ntechnique\nfor each.", -2.75, 2.8, 2.1, notes="Pairs, one minute. Resolution first, then the signal.")
+        self.play(*[FadeIn(r[1]) for r in q[1:]])
         self.next_slide(notes="Course outcome 4: selecting a characterisation technique. Resolution first, then what "
                               "signal you need (orientation, composition, phase identity).")
 

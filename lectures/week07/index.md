@@ -20,11 +20,12 @@ Class worksheet: <a href="../../worksheets/L13_worksheet.pdf" target="_blank" re
 
 The slides cover:
 
-1. Average many wobbly trees
-2. Each tree sees a bootstrap sample
-3. Five trees, one steel
-4. Which features matter? Shuffle and see
-5. Forests cannot extrapolate
+1. Average many wobbly trees; bootstrap samples
+2. Disagreement between trees is information
+3. Which element matters? Shuffle and see
+4. A forest cannot go beyond its data
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L14_worksheet.pdf" target="_blank" rel="noopener">A forest of opinions</a> (PDF, done on paper in pairs at the end of the lecture).
 

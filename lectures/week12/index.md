@@ -23,10 +23,12 @@ Class worksheet: <a href="../../worksheets/L21_worksheet.pdf" target="_blank" re
 The slides cover:
 
 1. Training = walking downhill on the loss
-2. Backprop: the chain rule, backwards
+2. Backprop: the chain rule, backwards, checked in PyTorch
 3. PyTorch does the slopes for you
-4. Watch the loss curves
-5. Neural net vs random forest on a table
+4. Training and validation curves on real band gaps
+5. Network or forest on a table?
+
+Every number in this deck is real output. Guess before you click.
 
 Class worksheet: <a href="../../worksheets/L22_worksheet.pdf" target="_blank" rel="noopener">Backprop one step</a> (PDF, done on paper in pairs at the end of the lecture).
 

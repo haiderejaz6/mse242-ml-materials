@@ -11,8 +11,9 @@ The slides cover:
 1. Why not feed pixels into an MLP?
 2. Convolution: multiply, add, slide
 3. A CNN: conv, ReLU, pool, repeat
-4. Transfer learning: borrow a trained network
-5. Augmentation: free extra data
+4. A label for every pixel: U-Net
+5. Transfer learning: borrow a trained network
+6. Augmentation: free extra data
 
 Class worksheet: <a href="../../worksheets/L25_worksheet.pdf" target="_blank" rel="noopener">Convolve by hand</a> (PDF, done on paper in pairs at the end of the lecture).
 
