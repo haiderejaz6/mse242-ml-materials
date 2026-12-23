@@ -5,6 +5,7 @@ parts:
     chapters:
       - file: syllabus
       - file: schedule
+      - file: knowledge-graph
       - file: readings
   - caption: Lectures
     chapters:
