@@ -1,16 +1,16 @@
 # Semester project
 
-In a group of 3 to 4, you pick a field, ask one materials question and answer it with open data. The project counts for 10% of the course. All work goes into one Colab notebook that grows from step to step.
+In a group of 3 to 4, you pick a field, ask one materials question and answer it with open data. The project counts for 15% of the course. All work goes into one Colab notebook that grows from step to step.
 
 ## Timeline
 
 | Step | Due | What you hand in | Marks |
 |---|---|---|---|
 | Set-up | Week 3 | Group names and two ranked fields | 0% |
-| 1. Question and data card | Week 5 | One page, plus a notebook that loads the data and plots the target | 1% |
-| 2. Honest baseline | Week 10 | Dummy model, one simple model, a justified split and an error table | 2% |
-| 3. One improvement | Week 13 | One change made in response to feedback, with an error analysis, and a review of another group's notebook | 3% |
-| 4. Research note and talk | Week 16 | Four-page note, final notebook, and an 8-minute talk with questions | 4% |
+| 1. Question and data card | Week 5 | One page, plus a notebook that loads the data and plots the target | 2% |
+| 2. Honest baseline | Week 10 | Dummy model, one simple model, a justified split and an error table | 3% |
+| 3. One improvement | Week 13 | One change made in response to feedback, with an error analysis, and a review of another group's notebook | 4% |
+| 4. Research note and talk | Week 16 | Four-page note, final notebook, and an 8-minute talk with questions | 6% |
 
 After steps 1 to 3 you get two comments: one thing to fix and one thing to try. Start your next submission with a three-line change log saying what you did about each.
 
@@ -84,7 +84,7 @@ Your step 2 baseline is a classical potential, not a regression model.
 
 Each criterion is scored from 1 to 5, and the weighted average is converted to the marks for that step. Scores of 4 and 2 fall between the descriptions.
 
-### Step 1: Question and data card (1%)
+### Step 1: Question and data card (2%)
 
 | Criterion | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
@@ -92,7 +92,7 @@ Each criterion is scored from 1 to 5, and the weighted average is converted to t
 | Data card | 40% | Source, size, units, licence, how it was measured, two known weaknesses | Source and size, weaknesses missing | Data not loaded or source unclear |
 | Plan and clarity | 20% | Target, features, metric and split named, within one page | One of these missing | No workable plan |
 
-### Step 2: Honest baseline (2%)
+### Step 2: Honest baseline (3%)
 
 | Criterion | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ Each criterion is scored from 1 to 5, and the weighted average is converted to t
 | Reading the errors | 20% | Names where the model fails and offers a materials reason | Lists the errors only | No error analysis |
 | Response to feedback | 10% | Both comments acted on, or declined with a reason | One acted on | Ignored |
 
-### Step 3: One improvement (3%)
+### Step 3: One improvement (4%)
 
 | Criterion | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@ Each criterion is scored from 1 to 5, and the weighted average is converted to t
 | Materials interpretation | 25% | Links the result to bonding, structure or processing | Partly right | None |
 | Peer review given | 10% | Specific, kind and usable | General remarks | Not done |
 
-### Step 4: Research note and talk (4%)
+### Step 4: Research note and talk (6%)
 
 | Criterion | Weight | 5 | 3 | 1 |
 |---|---|---|---|---|
