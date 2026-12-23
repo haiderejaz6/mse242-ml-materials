@@ -32,7 +32,7 @@ The slides are animated with [Manim](https://www.manim.community). Scene sources
 
 ## Notebook
 
-[Can a model guess band gaps?](W01_Can_a_model_guess_band_gaps.ipynb) You guess the band gaps of six compounds, then compare your guesses with a random forest trained on 4,604 measured band gaps.
+[Can a model guess band gaps?](W01_Can_a_model_guess_band_gaps.ipynb) You guess the band gaps of six compounds, then compare your guesses with a random forest trained on about 4,600 other compounds.
 
 To run it yourself, open the notebook page, click the rocket icon at the top, and choose **Colab**. The first cell installs matminer, which takes about a minute.
 

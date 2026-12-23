@@ -25,7 +25,7 @@ The plan for the semester. Topics may shift by a week as the term goes on; mater
 
 | Dataset | What it gives | Weeks |
 |---|---|---|
-| [Materials Project](https://next-gen.materialsproject.org) via `mp-api` | DFT band gaps, formation energies, stability and elastic data for about 150,000 compounds | 2, 4, 6, 10 |
+| [Materials Project](https://next-gen.materialsproject.org) via `mp-api` | DFT band gaps, formation energies, stability and elastic data for more than 200,000 materials | 2, 4, 6, 10 |
 | [matminer datasets](https://hackingmaterials.lbl.gov/matminer/dataset_summary.html) | Ready tables such as `matbench_expt_gap`, `matbench_mp_gap` and `matbench_steels` | 1, 3–8, 12–13 |
 | [Matbench](https://matbench.materialsproject.org) | Standard train/test tasks with a public leaderboard | 8 |
 | UHCS micrograph database | About 1,000 labelled SEM images of ultrahigh-carbon steel | 11 |
