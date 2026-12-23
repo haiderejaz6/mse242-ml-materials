@@ -7,6 +7,10 @@ parts:
       - file: schedule
       - file: knowledge-graph
       - file: readings
+      - file: assignments
+        sections:
+          - file: assignments/A1_run_it
+          - file: assignments/A2_run_it
       - file: projects
   - caption: Lectures
     chapters:
