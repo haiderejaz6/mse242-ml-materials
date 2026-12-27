@@ -28,7 +28,7 @@ The slides cover:
 
 Class worksheet: <a href="../../worksheets/L06_worksheet.pdf" target="_blank" rel="noopener">Distances and neighbours</a> (PDF, done on paper in pairs at the end of the lecture).
 
-The slides are animated with [Manim](https://www.manim.community). Scene sources are in [`lectures/manim`](https://github.com/haiderejaz6/mse242-ml-materials/tree/main/lectures/manim).
+The slides are animated with [Manim](https://www.manim.community). See [the code behind this week's slides](slide_code.md), or [how to change and render them](../../how-slides-are-made.md).
 
 ## Notebook
 

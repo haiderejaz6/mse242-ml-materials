@@ -1,0 +1,9 @@
+# Everything needed to build the lecture slides. Use Python 3.12.
+# The course site itself has its own list, requirements.txt in the top folder.
+manim==0.19.1
+manim-slides==5.7
+pillow<12
+# The concept explainers run real models while they render:
+matminer
+scikit-learn
+torch  # lectures 22 and 24

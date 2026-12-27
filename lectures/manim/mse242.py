@@ -1,5 +1,6 @@
 """Shared style for MSE-242 Manim decks (4:3, white, NUST blue, Inter, no LaTeX)."""
 import math
+import os
 import re
 
 import numpy as np
@@ -10,8 +11,9 @@ from manim import (
 )
 from manim_slides import Slide
 
-config.pixel_width = 1440
-config.pixel_height = 1080
+DRAFT = "MSE242_DRAFT" in os.environ  # set by build_deck.sh --draft
+config.pixel_width = 640 if DRAFT else 1440
+config.pixel_height = 480 if DRAFT else 1080
 config.frame_height = 8.0
 config.frame_width = 8.0 * 4 / 3
 config.background_color = "#FFFFFF"

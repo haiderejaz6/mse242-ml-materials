@@ -17,25 +17,54 @@ parts:
       - file: lectures/week01/index
         sections:
           - file: lectures/week01/W01_Can_a_model_guess_band_gaps
+          - file: lectures/week01/slide_code
       - file: lectures/week02/index
         sections:
           - file: lectures/week02/W02_Query_the_Materials_Project
+          - file: lectures/week02/slide_code
       - file: lectures/week03/index
         sections:
           - file: lectures/week03/W03_Featurize_and_find_neighbours
+          - file: lectures/week03/slide_code
       - file: lectures/week04/index
         sections:
           - file: lectures/week04/W04_Bulk_modulus_regression
+          - file: lectures/week04/slide_code
       - file: lectures/week05/index
         sections:
           - file: lectures/week05/W05_Bowing_and_cross_validation
+          - file: lectures/week05/slide_code
       - file: lectures/week06/index
+        sections:
+          - file: lectures/week06/slide_code
       - file: lectures/week07/index
+        sections:
+          - file: lectures/week07/slide_code
       - file: lectures/week08/index
+        sections:
+          - file: lectures/week08/slide_code
       - file: lectures/week10/index
+        sections:
+          - file: lectures/week10/slide_code
       - file: lectures/week11/index
+        sections:
+          - file: lectures/week11/slide_code
       - file: lectures/week12/index
+        sections:
+          - file: lectures/week12/slide_code
       - file: lectures/week13/index
+        sections:
+          - file: lectures/week13/slide_code
       - file: lectures/week14/index
+        sections:
+          - file: lectures/week14/slide_code
       - file: lectures/week15/index
+        sections:
+          - file: lectures/week15/slide_code
       - file: lectures/week16/index
+        sections:
+          - file: lectures/week16/slide_code
+  - caption: Making the slides
+    chapters:
+      - file: how-slides-are-made
+      - file: lectures/manim/shared_code

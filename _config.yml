@@ -22,6 +22,8 @@ launch_buttons:
   notebook_interface: classic
 
 sphinx:
+  local_extensions:
+    slide_code: _ext
   config:
     html_extra_path: ["_extra"]
     html_show_copyright: true

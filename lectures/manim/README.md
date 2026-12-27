@@ -3,6 +3,17 @@
 One deck per lecture (30 in all). Each deck is a list of Manim scenes rendered with
 [manim-slides](https://github.com/jeertmans/manim-slides) into a single offline reveal.js HTML file.
 
+**Setting up a computer, changing a slide and rendering it:** see
+[How the slides are made](https://haiderejaz6.github.io/mse242-ml-materials/how-slides-are-made.html)
+(source: `how-slides-are-made.md` in the top folder). In short, with Python 3.12, cairo, and the fonts Inter, JetBrains Mono
+and DejaVu Sans Mono installed:
+
+```bash
+pip install -r requirements.txt
+./build_deck.sh --draft 15    # quick look at lecture 15
+./build_deck.sh 15            # final quality, in out/
+```
+
 | File | Lectures |
 |---|---|
 | `mse242.py` | Shared style: 4:3 frame, colours, text, tables, axes, title and wrap-up slides |
@@ -11,13 +22,15 @@ One deck per lecture (30 in all). Each deck is a list of Manim scenes rendered w
 | `explainer.py` | Concept-explainer building blocks: code chunks that run while the deck renders, predict-then-click activities |
 | `lNN_explainer.py` | Lectures 10, 12, 14, 15, 16, 18, 22 and 24 as concept explainers (one scene for the whole lecture) |
 | `bandgap_data.py`, `steels_data.py` | The 4,604 band gaps and 312 steels as feature tables (need `matminer`) |
+| `example_explainer.py` | A small starter deck to copy, no data needed |
+| `slide_source.py` | Finds a lecture's file and scenes, and makes the copy without notes that the site shows |
+| `shared_code.md` | Site page with the shared helpers |
 | `nets.py` | The lecture 22 training loop as a function, for lectures 22 and 24 (needs `torch`) |
 
-Scenes are named `LNN_Sk_Name`. To build a deck (needs `manim==0.19.1`, `manim-slides==5.7`, `pillow<12`):
+Scenes are named `LNN_Sk_Name` and are shown in the order they appear in the file. To name everything yourself:
 
 ```bash
-./build_deck.sh w12.py L21_Neurons_and_layers L21_S1_Title L21_S2_Neuron L21_S3_Activations \
-    L21_S4_Forward L21_S5_Bend L21_S6_Count L21_S7_Wrap
+./build_deck.sh file.py OUTNAME Scene1 Scene2 ...
 ```
 
 The script renders the scenes, then converts them with
@@ -29,11 +42,6 @@ No LaTeX is needed: all text uses Pango `Text`.
 These follow the CHE-226 concept explainers: a picture, a few lines of code, a click, then the real output.
 Every number on screen is computed during the render, so changing the code changes the slide. Answer notes quote
 the numbers, so read them again if a result changes.
-
-```bash
-pip install matminer scikit-learn torch
-./build_deck.sh l15_explainer.py L15_Leakage L15_Leakage
-```
 
 | Deck | File | Scene |
 |---|---|---|
@@ -64,3 +72,9 @@ Notes hold the answers, so the decks in `_extra/slides/` are published without t
 ```bash
 python strip_notes.py out/L15_Leakage.html ../../_extra/slides/L15_Leakage.html
 ```
+
+## The code pages on the site
+
+`lectures/weekNN/slide_code.md` shows each lecture's code through the `lecture-code` directive in `_ext/slide_code.py`. The code
+is read from this folder when the site is built, without the speaker notes, so there is nothing to copy by hand. The site build
+stops with an error if a note would be left in.
