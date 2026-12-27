@@ -159,12 +159,15 @@ class L29_S7_Generate(Base):
                               "conditioned on a property. Example: MatterGen (Microsoft, Nature 2025).")
         self.ask("Of 1,000 generated structures, how many will be new,\nstable and possible to make?", -2.1,
                  notes="Take a few guesses. It depends on the model and the filter, but it is a small part.")
-        b = bullets(["Most generated structures are unstable or not new", "Week 15 tools filter them cheaply",
+        b = bullets(["MatterGen (2025): 61% new, 75% within 0.1 eV/atom of the hull",
+                     "But only 3% below the hull: filter with week 15 tools",
                      "Making them is still the hard part"], 24)
         b.move_to([0, -2.1, 0]); keep_in(b)
         self.play(LaggedStart(*[FadeIn(x) for x in b], lag_ratio=0.3))
-        self.next_slide(notes="Generative models propose; potentials and DFT dispose; the lab decides. Be wary of "
-                              "headlines that count generated structures as discoveries.")
+        self.next_slide(notes="MatterGen numbers: Zeni et al., Nature 2025, DFT on 1,024 generated structures, measured against "
+                              "their largest hull (Alex-MP-ICSD). Within 0.1 eV/atom is a generous limit: lecture 28 needed about "
+                              "0.01. They made one, TaCr2O6: target bulk modulus 200 GPa, measured 158 ± 11, and disordered. "
+                              "Generative models propose; potentials and DFT dispose; the lab decides.")
 
 
 class L29_S8_Wrap(Base):
@@ -208,23 +211,30 @@ class L30_S3_ALab(Base):
     def construct(self):
         hd = header("A real one: A-Lab (Berkeley, 2023)")
         self.play(FadeIn(hd))
-        claim = card("Claim: 41 new inorganic compounds\nmade in 17 days, with no human in the loop", FW - 1.2, 1.3,
+        claim = card("Claim in 2023: 41 new inorganic compounds\nmade in 17 days, with no human in the loop", FW - 1.2, 1.3,
                      fill=LIGHT, size=26)
         under(claim, hd, 0.5)
         self.play(FadeIn(claim))
         self.next_slide(notes="Szymanski et al., Nature 2023. Targets chosen from Materials Project and Google's GNoME "
                               "predictions; recipes from text-mined literature; phases identified by ML from XRD.")
-        q = T("What would you ask before believing it?", 28, ORANGE, "BOLD").next_to(claim, DOWN, buff=0.6)
+        q = T("What would you ask before believing it?", 28, ORANGE, "BOLD").next_to(claim, DOWN, buff=0.4)
         self.play(FadeIn(q))
         self.next_slide(notes="Pause. Let pairs suggest questions (worksheet Q3) before showing the next part.")
         b = bullets(["How were phases identified? Did an expert check the XRD fits?",
                      "Were they really new, or known or disordered compounds?",
                      "How many attempts failed? Is the data open?"], 24)
-        b.next_to(q, DOWN, buff=0.5); keep_in(b)
+        b.next_to(q, DOWN, buff=0.35); keep_in(b)
         self.play(LaggedStart(*[FadeIn(x) for x in b], lag_ratio=0.3))
-        self.next_slide(notes="A 2024 critique (Leeman et al., PRX Energy) argued many of the phases were mis-identified "
-                              "or not new. The lab is still impressive automation. The lesson is the habits from this "
-                              "course: check the data, the labels and the baseline.")
+        self.next_slide(notes="A 2024 critique (Leeman et al., PRX Energy) argued that none of the materials was new: the "
+                              "automatic XRD fits were not reliable, and disorder was ignored. Ask what the authors should do next.")
+        fixed = card("Correction in Nature, January 2026: 36 of 40 confirmed,\n4 cannot be decided from XRD alone. "
+                     "\"New\" meant\nnew to the platform, not necessarily new to science.", FW - 1.2, 1.5,
+                     fill=PALE, stroke=ORANGE, size=24).next_to(b, DOWN, buff=0.35)
+        self.play(FadeIn(fixed))
+        self.next_slide(notes="Author Correction, 19 January 2026. The four unclear ones are no longer counted. One more compound "
+                              "(Zn2Cr3FeO8) was taken out because it had been in the training data by mistake: leakage, lecture 15. "
+                              "The automation still worked, and the authors checked again in public. The lesson is the habits "
+                              "from this course: check the data, the labels and the baseline.")
 
 
 class L30_S4_Course(Base):
