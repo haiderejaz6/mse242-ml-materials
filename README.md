@@ -13,6 +13,8 @@ Built with [Jupyter Book](https://jupyterbook.org) and published to GitHub Pages
 | `lectures/weekNN/*.ipynb` | Lecture notebook (student copy, no speaker notes); opens in Colab from the site |
 | `lectures/weekNN/wNN_concepts.py` | Week 1-5 Manim scenes (reused by lectures 1-10) |
 | `lectures/manim/` | Manim sources for all 30 lecture decks |
+| `lectures/weekNN/slide_code.md`, `_ext/slide_code.py` | Slide code pages, filled in from `lectures/manim/` when the site is built |
+| `how-slides-are-made.md` | Guide: set up a Mac, change a slide, render it |
 | `_extra/worksheets/*.pdf` | Student class worksheets, one per lecture, served at `/worksheets/` |
 | `_extra/slides/*.html` | Rendered manim-slides decks, served at `/slides/` |
 | `knowledge-graph.md`, `knowledge_graph/` | Knowledge graph page and its source: edit `topics.txt` or `related.txt`, then run `python knowledge_graph/build.py` |
