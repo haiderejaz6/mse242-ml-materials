@@ -117,7 +117,7 @@ Then send both the deck and its code to GitHub:
 ```bash
 git add l15_explainer.py ../../_extra/slides/L15_Leakage.html
 git commit -m "Lecture 15: use 10 trees"
-git pull --rebase
+git pull --rebase --autostash
 git push
 ```
 

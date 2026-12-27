@@ -10,3 +10,5 @@ lectures/manim/slides/
 lectures/manim/out/
 lectures/manim/logs/
 .venv/
+lectures/manim/gap.csv
+lectures/manim/steels.csv
