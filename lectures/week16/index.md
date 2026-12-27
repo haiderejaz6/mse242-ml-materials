@@ -39,4 +39,4 @@ The demo notebook for this week is posted when the week is taught.
 
 ## Reading
 
-- Szymanski et al., "An autonomous laboratory for the accelerated synthesis of novel materials", Nature 2023, and the critique by Leeman et al., PRX Energy 2024.
+- Szymanski et al., "An autonomous laboratory for the accelerated synthesis of inorganic materials", Nature 2023, the critique by Leeman et al., PRX Energy 2024, and the [Author Correction](https://www.nature.com/articles/s41586-025-09992-y), Nature 2026.
