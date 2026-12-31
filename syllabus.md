@@ -17,7 +17,7 @@ You start with real materials data in week 1 and train your first model by week 
 | Part | What happens |
 |---|---|
 | Lectures | Animated concept slides, then a short live notebook on materials data. Each notebook ends with a no-laptop activity: reading code or answering a cold-call question. |
-| Labs | One 3-hour lab a week, run by the lab assistant. Lab material is shared separately. |
+| Labs | One 3-hour lab a week, taught by the course instructor. You work in Colab on real materials data, and some labs give time to the semester project. See [Labs](labs.md). |
 | Assignments | Two, one before the midterm and one before the final. See [Assignments](assignments.md). |
 
 ## How the course is organised

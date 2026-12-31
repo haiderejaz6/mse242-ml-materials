@@ -12,6 +12,11 @@ parts:
           - file: assignments/A1_run_it
           - file: assignments/A2_run_it
       - file: projects
+      - file: labs
+        sections:
+          - file: labs/Lab01_Meet_the_data
+          - file: labs/Lab02_Clean_a_database_export
+          - file: labs/Lab03_Build_features_and_find_neighbours
   - caption: Lectures
     chapters:
       - file: lectures/week01/index
