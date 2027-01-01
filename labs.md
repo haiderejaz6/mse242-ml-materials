@@ -32,6 +32,8 @@ There is one 3-hour lab in every teaching week. The lectures explain an idea, an
 
 You may use an AI tool to help you understand code, but you must be able to explain every line that you hand in.
 
+The lab has its own marks, separate from the quizzes, exams, assignments and project.
+
 ## Before each lab
 
 | Lab | Bring |
