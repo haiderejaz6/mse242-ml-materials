@@ -36,6 +36,10 @@ The slides are animated with [Manim](https://www.manim.community). See [the code
 
 To run it, open the notebook page, click the rocket icon at the top and choose **Colab**.
 
+## Lab 3
+
+[Build features and find neighbours](../../labs/Lab03_Build_features_and_find_neighbours.ipynb). You write your own features and nearest-neighbour model, and try to beat your Lab 1 rule. The last part starts the [semester project](../../projects.md).
+
 ## Reading
 
 - Ward et al., "A general-purpose machine learning framework for predicting properties of inorganic materials", *npj Computational Materials* 2016.

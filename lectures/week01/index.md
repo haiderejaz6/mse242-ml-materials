@@ -36,6 +36,10 @@ The slides are animated with [Manim](https://www.manim.community). See [the code
 
 To run it yourself, open the notebook page, click the rocket icon at the top, and choose **Colab**. The first cell installs matminer, which takes about a minute.
 
+## Lab 1
+
+[Meet the data](../../labs/Lab01_Meet_the_data.ipynb). You question the band-gap table, find two wrong rows in it, and predict gaps with a rule made from chemistry. Bring a Google account that works.
+
 ## Reading
 
 - Butler et al., "Machine learning for molecular and materials science", *Nature* 2018. See [Readings](../../readings.md).

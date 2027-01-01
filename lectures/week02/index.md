@@ -36,6 +36,10 @@ You need a free Materials Project API key: log in at [materialsproject.org](http
 
 To run it, open the notebook page, click the rocket icon at the top and choose **Colab**. The first cell installs matminer and mp-api.
 
+## Lab 2
+
+[Clean a database export](../../labs/Lab02_Clean_a_database_export.ipynb). You find the faults in a table of bulk moduli, use elasticity to catch the ones that look normal, and query the Materials Project. Bring your API key.
+
 ## Reading
 
 - Jain et al., "Commentary: The Materials Project", *APL Materials* 2013.
